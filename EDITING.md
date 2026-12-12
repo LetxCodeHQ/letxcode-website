@@ -1,4 +1,4 @@
-# Changing the LextCode website
+# Changing the LetxCode website
 
 Everything on the site comes from **`content/site.json`**.
 
@@ -18,8 +18,8 @@ Everything on the site comes from **`content/site.json`**.
 
 ## Enquiries from the form
 
-Every **Start a project** message is kept in Netlify: Projects → lextcode → **Forms** → *project*. Netlify also emails each one to the address set under Project configuration → Notifications → Emails.
+Every **Start a project** message is kept in Netlify: Projects → letxcode → **Forms** → *project*. Netlify also emails each one to the address set under Project configuration → Notifications → Emails.
 
 ## Your own domain
 
-When you buy lextcode.com (or .com.gh), add it in Netlify under **Domain management**, then change `brand.url` here.
+When you buy letxcode.com (or .com.gh), add it in Netlify under **Domain management**, then change `brand.url` here.
