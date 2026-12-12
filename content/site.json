@@ -1,6 +1,5 @@
 {
   "_help": "Everything on the LextCode website comes from this file. Change a value on GitHub, press Commit changes, and both sites rebuild in about a minute. Leave a value empty (\"\") to hide it. See EDITING.md.",
-
   "brand": {
     "name": "LextCode",
     "tagline": "Software for the problems you are tired of solving by hand.",
@@ -10,7 +9,6 @@
     "mirror": "https://lextcode.pages.dev",
     "founded": "2026"
   },
-
   "contact": {
     "email": "asantefelix53@gmail.com",
     "phone": "+233502586308",
@@ -18,7 +16,7 @@
     "whatsapp": "233594860601",
     "whatsapp_label": "059 486 0601",
     "whatsapp_text": "Hello LextCode, I have a project I would like to talk about.",
-    "github": "https://github.com/Zilentzoul",
+    "github": "https://github.com/LextCode",
     "linkedin": "https://www.linkedin.com/in/felix-freeman-asante-a3b6a6319",
     "instagram": "",
     "facebook": "",
@@ -27,46 +25,213 @@
     "youtube": "",
     "hours": "We reply within one working day, usually the same evening."
   },
-
   "ledger": [
-    { "problem": "Prefect elections counted by hand, for a whole afternoon, with arguments at the end.", "built": "VoxPulse", "result": "Pupils vote on any phone with a one-time code; the count is live and nobody can see who voted for whom.", "url": "https://fka-voxpulse.netlify.app/about.html" },
-    { "problem": "A school timetable that took a full holiday to draw, and still put one teacher in two classes.", "built": "TimeMaster", "result": "The whole week is built in minutes with no clashes, and every teacher, pupil and parent sees it on their phone.", "url": "https://fka-tmaster.netlify.app/about.html" },
-    { "problem": "Stacks of quiz papers marked by hand every week.", "built": "FKA Quiz Platform", "result": "Timed quizzes marked the moment they are submitted, with a gradebook and report cards for the whole school.", "url": "" }
+    {
+      "problem": "Prefect elections counted by hand, for a whole afternoon, with arguments at the end.",
+      "built": "VoxPulse",
+      "result": "Pupils vote on any phone with a one-time code; the count is live and nobody can see who voted for whom.",
+      "url": "https://fka-voxpulse.netlify.app/about.html"
+    },
+    {
+      "problem": "A school timetable that took a full holiday to draw, and still put one teacher in two classes.",
+      "built": "TimeMaster",
+      "result": "The whole week is built in minutes with no clashes, and every teacher, pupil and parent sees it on their phone.",
+      "url": "https://fka-tmaster.netlify.app/about.html"
+    },
+    {
+      "problem": "Stacks of quiz papers marked by hand every week.",
+      "built": "FKA Quiz Platform",
+      "result": "Timed quizzes marked the moment they are submitted, with a gradebook and report cards for the whole school.",
+      "url": ""
+    }
   ],
-
   "services": [
-    { "icon": "app", "name": "Web apps and portals", "text": "Sign-ins for staff, students, customers or members, each seeing only what is theirs. Works on cheap phones and weak networks." },
-    { "icon": "school", "name": "School systems", "text": "Timetables, elections, quizzes and results, fees and messages to parents. We already run these in Ghanaian schools." },
-    { "icon": "tools", "name": "Business tools", "text": "Stock and sales records, bookings, invoices, Mobile Money and card payments, reports that add themselves up." },
-    { "icon": "globe", "name": "Websites that bring work", "text": "A fast site that tells people what you do, shows up in search, and sends enquiries straight to WhatsApp or email." },
-    { "icon": "shield", "name": "Looking after it", "text": "Hosting, backups, updates and fixes after launch, so the software keeps working long after we hand it over." },
-    { "icon": "teach", "name": "Training", "text": "Lessons for your staff on the system we build, and coding classes for schools, taught by a Computing teacher." }
+    {
+      "icon": "app",
+      "name": "Web apps and portals",
+      "text": "Sign-ins for staff, students, customers or members, each seeing only what is theirs. Works on cheap phones and weak networks."
+    },
+    {
+      "icon": "school",
+      "name": "School systems",
+      "text": "Timetables, elections, quizzes and results, fees and messages to parents. We already run these in Ghanaian schools."
+    },
+    {
+      "icon": "tools",
+      "name": "Business tools",
+      "text": "Stock and sales records, bookings, invoices, Mobile Money and card payments, reports that add themselves up."
+    },
+    {
+      "icon": "globe",
+      "name": "Websites that bring work",
+      "text": "A fast site that tells people what you do, shows up in search, and sends enquiries straight to WhatsApp or email."
+    },
+    {
+      "icon": "shield",
+      "name": "Looking after it",
+      "text": "Hosting, backups, updates and fixes after launch, so the software keeps working long after we hand it over."
+    },
+    {
+      "icon": "teach",
+      "name": "Training",
+      "text": "Lessons for your staff on the system we build, and coding classes for schools, taught by a Computing teacher."
+    }
   ],
-
   "steps": [
-    { "name": "Tell us the problem", "text": "A free call or WhatsApp chat. We ask how the work is done today and what it costs you in time and mistakes." },
-    { "name": "Get a fixed quote", "text": "Within two working days: what we will build, what it will cost, and when each part will be ready." },
-    { "name": "Try it every week", "text": "You get a working link to use and comment on from the first week, not a surprise at the end." },
-    { "name": "Launch and look after it", "text": "We train your people, move your records across, and stay on hand for fixes and new ideas." }
+    {
+      "name": "Tell us the problem",
+      "text": "A free call or WhatsApp chat. We ask how the work is done today and what it costs you in time and mistakes."
+    },
+    {
+      "name": "Get a fixed quote",
+      "text": "Within two working days: what we will build, what it will cost, and when each part will be ready."
+    },
+    {
+      "name": "Try it every week",
+      "text": "You get a working link to use and comment on from the first week, not a surprise at the end."
+    },
+    {
+      "name": "Launch and look after it",
+      "text": "We train your people, move your records across, and stay on hand for fixes and new ideas."
+    }
   ],
-
   "promises": [
     "The code and the data are yours when the project is paid for.",
     "Hosting chosen to cost little or nothing each month.",
     "Built and tested on the phones your people actually use.",
     "Plain-language guides for every screen we build."
   ],
-
   "team": [
-    { "name": "Felix Freeman Asante", "role": "Founder and lead developer", "bio": "Computing teacher at Faith Kids Academy of Excellence since 2022 and BSc Information Technology student at the University of Ghana. Builds and runs VoxPulse and TimeMaster.", "url": "https://ffasante.netlify.app" }
+    {
+      "name": "Felix Freeman Asante",
+      "role": "Founder and lead developer",
+      "bio": "Computing teacher at Faith Kids Academy of Excellence since 2022 and BSc Information Technology student at the University of Ghana. Builds and runs VoxPulse and TimeMaster.",
+      "url": "https://ffasante.netlify.app"
+    }
   ],
   "join": "We are growing. If you design, build or test software and want to work on real problems for real users, tell us about yourself through the form below.",
-
   "faq": [
-    { "q": "How much does a project cost?", "a": "It depends on what the software must do. After one conversation you get a fixed quote in writing, so the price does not change unless you add to the work." },
-    { "q": "Do you only work in Accra?", "a": "No. We meet in person around Accra and work with anyone in Ghana or abroad over calls and WhatsApp." },
-    { "q": "Who owns the software?", "a": "You do. Once the project is paid for, the code, the data and the accounts it runs on are in your name." },
-    { "q": "What will it cost to keep running?", "a": "We design for free and low-cost hosting. Before you agree to anything, the quote says what the monthly running cost will be, often nothing." },
-    { "q": "Can you fix or finish software someone else started?", "a": "Often, yes. Send us what you have and we will tell you honestly whether it is worth finishing or better to rebuild." }
+    {
+      "q": "How much does a project cost?",
+      "a": "It depends on what the software must do. After one conversation you get a fixed quote in writing, so the price does not change unless you add to the work."
+    },
+    {
+      "q": "Do you only work in Accra?",
+      "a": "No. We meet in person around Accra and work with anyone in Ghana or abroad over calls and WhatsApp."
+    },
+    {
+      "q": "Who owns the software?",
+      "a": "You do. Once the project is paid for, the code, the data and the accounts it runs on are in your name."
+    },
+    {
+      "q": "What will it cost to keep running?",
+      "a": "We design for free and low-cost hosting. Before you agree to anything, the quote says what the monthly running cost will be, often nothing."
+    },
+    {
+      "q": "Can you fix or finish software someone else started?",
+      "a": "Often, yes. Send us what you have and we will tell you honestly whether it is worth finishing or better to rebuild."
+    }
+  ],
+  "links": [
+    {
+      "group": "TimeMaster: school timetables",
+      "items": [
+        {
+          "label": "TimeMaster for schools",
+          "url": "https://fka-tmaster.netlify.app",
+          "note": "Teachers, pupils, parents and school admins"
+        },
+        {
+          "label": "TimeMaster for schools (copy)",
+          "url": "https://timemas.pages.dev",
+          "note": "The same app on Cloudflare, if the first is slow"
+        },
+        {
+          "label": "TimeMaster Control Room",
+          "url": "https://fka-tmaster-control.netlify.app",
+          "note": "For LextCode staff: sign-in needed"
+        },
+        {
+          "label": "TimeMaster Control Room (copy)",
+          "url": "https://timemas-control.pages.dev",
+          "note": "For LextCode staff: sign-in needed"
+        },
+        {
+          "label": "About TimeMaster and its plans",
+          "url": "https://fka-tmaster.netlify.app/about.html",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "group": "VoxPulse: school elections",
+      "items": [
+        {
+          "label": "VoxPulse for schools",
+          "url": "https://fka-voxpulse.netlify.app",
+          "note": "Voters, officers and school admins"
+        },
+        {
+          "label": "VoxPulse for schools (copy)",
+          "url": "https://fka-voxpulse.pages.dev",
+          "note": "The same app on Cloudflare, if the first is slow"
+        },
+        {
+          "label": "VoxPulse Engine Room",
+          "url": "https://fka-voxpulse-engine.netlify.app",
+          "note": "For LextCode staff: sign-in needed"
+        },
+        {
+          "label": "VoxPulse Engine Room (copy)",
+          "url": "https://fka-voxpulse-engine.pages.dev",
+          "note": "For LextCode staff: sign-in needed"
+        },
+        {
+          "label": "About VoxPulse and its plans",
+          "url": "https://fka-voxpulse.netlify.app/about.html",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "group": "Downloads",
+      "items": [
+        {
+          "label": "LextCode Apps for Windows",
+          "url": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LextCodeApps-setup-x64.exe",
+          "note": "Install, update and remove all our apps. Windows 10 or 11, about 2 MB"
+        },
+        {
+          "label": "Every version of LextCode Apps",
+          "url": "https://github.com/Zilentzoul/freeman-apps/releases",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "group": "More from us",
+      "items": [
+        {
+          "label": "LoveToRead",
+          "url": "https://lovetoread.netlify.app",
+          "note": "Free classic books for young readers"
+        },
+        {
+          "label": "Felix Freeman Asante, founder",
+          "url": "https://ffasante.netlify.app",
+          "note": "Portfolio, with a copy at ffasante.pages.dev"
+        },
+        {
+          "label": "LextCode on GitHub",
+          "url": "https://github.com/LextCode",
+          "note": ""
+        },
+        {
+          "label": "This website (copy)",
+          "url": "https://lextcode.pages.dev",
+          "note": ""
+        }
+      ]
+    }
   ]
 }

@@ -128,4 +128,12 @@ details p{margin:0 0 16px;color:var(--ink-2)}
 .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid rgba(216,243,230,.18);margin-top:32px;padding-top:16px;color:#9fc4b6}
 .foot-base a{color:#cfe6dc}
 .small{font-size:14px}
-.page{padding:96px 0}.page h1{font-size:clamp(34px,5vw,54px);margin-bottom:16px}
+.page{padding:72px 0}.page h1{font-size:clamp(34px,5vw,54px);margin-bottom:16px}
+.lgroup{margin:36px 0}.lgroup h2{font-size:26px;margin-bottom:12px}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.links li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.links a{display:grid;gap:2px;text-decoration:none;color:var(--ink)}
+.lt{font:700 19px Bricolage,sans-serif}.links a:hover .lt{text-decoration:underline;text-decoration-color:var(--coral)}
+.lu{color:var(--deep-2);font-size:14px;overflow-wrap:anywhere}
+.links p{margin:4px 0 0;color:var(--ink-2);font-size:15px}
+@media (min-width:800px){.foot-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}

@@ -60,7 +60,7 @@ const head = (title, desc, path, extra = '') => `<!doctype html>
 const top = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="/">${logo}<span>${h(B.name)}</span></a>
-  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#how">How we work</a><a href="/#team">Team</a><a class="nav-cta" href="/#start">Start a project</a></nav>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#how">How we work</a><a href="/#team">Team</a><a href="/links/">Links</a><a class="nav-cta" href="/#start">Start a project</a></nav>
 </div></header>`;
 const foot = `<footer class="foot"><div class="wrap foot-in">
   <div><a class="brand light" href="/">${logo}<span>${h(B.name)}</span></a><p>${h(B.tagline)}</p><p class="small">${h(B.place)}. Since ${h(B.founded)}.</p></div>
@@ -69,6 +69,7 @@ const foot = `<footer class="foot"><div class="wrap foot-in">
     ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
     ${C.email ? `<li><a href="mailto:${h(C.email)}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
   </ul></div>
+  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
   ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
 </div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
 
@@ -171,12 +172,13 @@ const simple = (path, title, desc, h1, body, noindex = true) => {
   writeFileSync(new URL('.' + path + 'index.html', OUT), `${head(`${title} | ${B.name}`, desc, path, noindex ? '\n<meta name="robots" content="noindex">' : '')}
 <body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>${h(h1)}</h1>${body}<p><a class="btn" href="/">${I.arrow}<span>Back to ${h(B.name)}</span></a></p></div></main>${foot}</body></html>\n`);
 };
+simple('/links/', 'Links', `Every LextCode app and download in one place: TimeMaster, VoxPulse, their Control and Engine Rooms, LextCode Apps for Windows and more.`, 'Every app, in one place', `<p class="lead dark">Each app has a second copy on Cloudflare. If one address is slow or down, use the other.</p>${(S.links || []).map(g => `<section class="lgroup"><h2>${h(g.group)}</h2><ul class="links">${g.items.map(i => `<li><a href="${h(i.url)}" rel="noopener"><span class="lt">${h(i.label)}</span><span class="lu">${h(i.url.replace('https://', '').replace(/\/$/, ''))}</span></a>${i.note ? `<p>${h(i.note)}</p>` : ''}</li>`).join('')}</ul></section>`).join('')}`, false);
 simple('/thanks/', 'Message sent', `Your message has reached ${B.name}. We reply within one working day.`, 'Thank you. Your message is with us.', `<p class="lead dark">${h(C.hours)} If it is urgent, ${wa ? `<a href="${h(wa)}" rel="noopener">send us a WhatsApp message</a>` : 'call us'}.</p>`);
 writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `This ${B.name} page does not exist. Everything about our work and how to reach us is on the home page.`, '/404', '\n<meta name="robots" content="noindex">')}
 <body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}</body></html>\n`);
 
 writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
-writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
+writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
 writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 writeFileSync(new URL('site.webmanifest', OUT), JSON.stringify({ name: B.name, short_name: B.name, start_url: '/', display: 'standalone', background_color: '#f5f7f4', theme_color: '#0e3b35', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 console.log(`built ${B.name} ${VERSION}: ${S.services.length} services, ${S.ledger.length} solved problems, ${SOCIAL.length} social links`);
