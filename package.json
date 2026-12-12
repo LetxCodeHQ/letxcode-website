@@ -1,0 +1,9 @@
+{
+  "name": "lextcode-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The LextCode website. Built from content/site.json.",
+  "type": "module",
+  "scripts": { "build": "node scripts/build.mjs", "check": "node scripts/build.mjs && node scripts/check.mjs" },
+  "engines": { "node": ">=18" }
+}

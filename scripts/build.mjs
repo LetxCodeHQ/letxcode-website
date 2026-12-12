@@ -1,0 +1,182 @@
+// Builds the LextCode website from content/site.json into dist/. Run: node scripts/build.mjs
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+const root = new URL('../', import.meta.url);
+const S = JSON.parse(readFileSync(new URL('content/site.json', root), 'utf8'));
+const VERSION = JSON.parse(readFileSync(new URL('package.json', root), 'utf8')).version;
+const OUT = new URL('dist/', root);
+rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
+cpSync(new URL('src/', root), OUT, { recursive: true });
+
+const h = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const B = S.brand, C = S.contact;
+const today = new Date().toISOString().slice(0, 10);
+const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsapp_text || '')}` : '';
+
+const line = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I = {
+  app: line('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/>'),
+  school: line('<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5M21 9.5V15"/>'),
+  tools: line('<path d="M4 20h16M6 16V9m4 7V5m4 11v-6m4 6V7"/>'),
+  globe: line('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"/>'),
+  shield: line('<path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
+  teach: line('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l2.5 2L7 13M12 13h4"/>'),
+  wa: line('<path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/><path d="M9 9.5c.3 2.2 2.3 4.3 4.6 4.8l1.2-1.2 1.9.8"/>'),
+  mail: line('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>'),
+  phone: line('<path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/>'),
+  arrow: line('<path d="M5 12h14m-5-5 5 5-5 5"/>'),
+  check: line('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  gh: '<svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>',
+  li: '<svg viewBox="0 0 24 24" aria-hidden="true" class="solid"><path d="M4.5 3A1.5 1.5 0 1 1 4.5 6a1.5 1.5 0 0 1 0-3zM3.2 8h2.6v13H3.2zM9 8h2.5v1.8h.1c.4-.7 1.4-2 3.3-2 3.5 0 4.1 2.3 4.1 5.3V21h-2.6v-6.9c0-1.6 0-3.7-2.3-3.7s-2.6 1.8-2.6 3.6v7H9z"/></svg>',
+};
+const SOCIAL = [['github', 'GitHub', I.gh], ['linkedin', 'LinkedIn', I.li], ['instagram', 'Instagram', I.globe], ['facebook', 'Facebook', I.globe], ['tiktok', 'TikTok', I.globe], ['x', 'X', I.globe], ['youtube', 'YouTube', I.globe]]
+  .filter(([k]) => C[k]);
+const logo = `<svg viewBox="0 0 64 64" aria-hidden="true" class="mark"><rect width="64" height="64" rx="16" fill="#0e3b35"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="7"><path d="M14 20 30 32 14 44" stroke="#d8f3e6"/><path d="M50 20 34 32 50 44" stroke="#ff6a3d"/></g></svg>`;
+
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ProfessionalService', name: B.name, url: B.url + '/', description: B.intro, slogan: B.tagline,
+  email: C.email, telephone: C.phone, foundingDate: B.founded, logo: B.url + '/assets/img/logo-512.png', image: B.url + '/og.png',
+  address: { '@type': 'PostalAddress', addressLocality: 'Accra', addressCountry: 'GH' }, areaServed: ['GH', 'Worldwide'],
+  founder: { '@type': 'Person', name: S.team[0].name, url: S.team[0].url },
+  sameAs: SOCIAL.map(([k]) => C[k]),
+  knowsAbout: S.services.map(s => s.name),
+};
+
+const head = (title, desc, path, extra = '') => `<!doctype html>
+<html lang="en-GH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${h(title)}</title>
+<meta name="description" content="${h(desc)}">
+<link rel="canonical" href="${B.url}${path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${h(B.name)}"><meta property="og:url" content="${B.url}${path}">
+<meta property="og:title" content="${h(title)}"><meta property="og:description" content="${h(desc)}"><meta property="og:image" content="${B.url}/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e3b35">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=${VERSION}">${extra}
+</head>`;
+const top = `<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-in">
+  <a class="brand" href="/">${logo}<span>${h(B.name)}</span></a>
+  <nav aria-label="Main"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#how">How we work</a><a href="/#team">Team</a><a class="nav-cta" href="/#start">Start a project</a></nav>
+</div></header>`;
+const foot = `<footer class="foot"><div class="wrap foot-in">
+  <div><a class="brand light" href="/">${logo}<span>${h(B.name)}</span></a><p>${h(B.tagline)}</p><p class="small">${h(B.place)}. Since ${h(B.founded)}.</p></div>
+  <div><h2 class="fh">Talk to us</h2><ul class="plain">
+    ${wa ? `<li><a href="${h(wa)}" rel="noopener">${I.wa}<span>WhatsApp ${h(C.whatsapp_label)}</span></a></li>` : ''}
+    ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
+    ${C.email ? `<li><a href="mailto:${h(C.email)}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
+  </ul></div>
+  ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
+</div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
+
+const index = `${head(`${B.name}: software built for your problem, in Accra`, `${B.name} is a software team in Accra building web apps, school systems, business tools and websites for schools, businesses and organisations. Tell us the problem and get a fixed quote.`, '/', `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`)}
+<body>
+${top}
+<main id="main">
+<section class="hero"><div class="wrap hero-in">
+  <div>
+    <h1>${h(B.tagline)}</h1>
+    <p class="lead">${h(B.intro)}</p>
+    <div class="ctas">
+      <a class="btn hot" href="#start">${I.arrow}<span>Start a project</span></a>
+      ${wa ? `<a class="btn ghost" href="${h(wa)}" rel="noopener">${I.wa}<span>Chat on WhatsApp</span></a>` : ''}
+    </div>
+    <p class="reply">${h(C.hours)}</p>
+  </div>
+</div></section>
+
+<section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
+  <h2 id="work-h">Problems we have already solved</h2>
+  <p class="sub">Each one started as a job someone did by hand. Each one is in daily use.</p>
+  <ol class="ledger">
+    ${S.ledger.map(r => `<li>
+      <p class="was"><span class="lbl">Before</span>${h(r.problem)}</p>
+      <span class="joint" aria-hidden="true">${logo}</span>
+      <div class="now"><span class="lbl">What we built</span><h3>${r.url ? `<a href="${h(r.url)}" rel="noopener">${h(r.built)}</a>` : h(r.built)}</h3><p>${h(r.result)}</p></div>
+    </li>`).join('')}
+  </ol>
+</div></section>
+
+<section class="services" id="services" aria-labelledby="svc-h"><div class="wrap">
+  <h2 id="svc-h">What we build</h2>
+  <ul class="svc">
+    ${S.services.map(s => `<li><span class="ic">${I[s.icon] || I.app}</span><h3>${h(s.name)}</h3><p>${h(s.text)}</p></li>`).join('')}
+  </ul>
+</div></section>
+
+<section class="how" id="how" aria-labelledby="how-h"><div class="wrap how-in">
+  <div>
+    <h2 id="how-h">How we work</h2>
+    <ol class="steps">${S.steps.map(s => `<li><h3>${h(s.name)}</h3><p>${h(s.text)}</p></li>`).join('')}</ol>
+  </div>
+  <aside class="promises" aria-labelledby="pr-h"><h3 id="pr-h">On every project</h3><ul>${S.promises.map(p => `<li>${I.check}<span>${h(p)}</span></li>`).join('')}</ul></aside>
+</div></section>
+
+<section class="team" id="team" aria-labelledby="team-h"><div class="wrap team-in">
+  <div>
+    <h2 id="team-h">The team</h2>
+    ${S.team.map(m => `<div class="member"><span class="av" aria-hidden="true">${h(m.name.split(' ').map(w => w[0]).slice(0, 2).join(''))}</span><div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}
+  </div>
+  <div class="join"><h3>Join ${h(B.name)}</h3><p>${h(S.join)}</p><a class="btn ghost" href="#start" data-topic="join">${I.arrow}<span>Tell us about yourself</span></a></div>
+</div></section>
+
+<section class="start" id="start" aria-labelledby="start-h"><div class="wrap start-in">
+  <div>
+    <h2 id="start-h">Start a project</h2>
+    <p>Tell us what is slow, costly or error-prone today. You do not need to know what the software should look like; that is our job.</p>
+    <ul class="plain big">
+      ${wa ? `<li><a href="${h(wa)}" rel="noopener">${I.wa}<span>WhatsApp ${h(C.whatsapp_label)}</span></a></li>` : ''}
+      ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
+      ${C.email ? `<li><a href="mailto:${h(C.email)}?subject=${encodeURIComponent('Project for LextCode')}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
+    </ul>
+  </div>
+  <form class="form" name="project" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company_website">
+    <input type="hidden" name="form-name" value="project">
+    <p class="hp"><label>Leave this empty <input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+    <fieldset class="topic"><legend>I want to</legend>
+      <label><input type="radio" name="topic" value="New software" checked><span>Build new software</span></label>
+      <label><input type="radio" name="topic" value="Fix or finish software"><span>Fix or finish software</span></label>
+      <label><input type="radio" name="topic" value="Website"><span>Get a website</span></label>
+      <label><input type="radio" name="topic" value="Join the team"><span>Join the team</span></label>
+    </fieldset>
+    <div class="two"><label>Your name<input name="name" required autocomplete="name" maxlength="80"></label>
+    <label>Organisation (optional)<input name="organisation" autocomplete="organization" maxlength="120"></label></div>
+    <label>What is the problem, or what would you like built?<textarea name="problem" required rows="5" maxlength="3000"></textarea></label>
+    <div class="two"><label>When do you need it? (optional)<input name="deadline" maxlength="80" placeholder="For example before next term"></label>
+    <label>Budget (optional)<select name="budget"><option value="">Not sure yet</option><option>Under GHS 2,000</option><option>GHS 2,000 to 10,000</option><option>GHS 10,000 to 30,000</option><option>Over GHS 30,000</option></select></label></div>
+    <div class="two"><label>WhatsApp or phone<input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="120"></label></div>
+    <p class="hint" id="reach-hint">Give a WhatsApp number or an email, so we can reply.</p>
+    <button class="btn hot" type="submit">${I.arrow}<span>Send to ${h(B.name)}</span></button>
+  </form>
+</div></section>
+
+<section class="faq" aria-labelledby="faq-h"><div class="wrap faq-in">
+  <h2 id="faq-h">Questions people ask</h2>
+  <div>${S.faq.map(f => `<details><summary>${h(f.q)}</summary><p>${h(f.a)}</p></details>`).join('')}</div>
+</div></section>
+</main>
+${foot}
+<script src="/assets/site.js?v=${VERSION}" defer></script>
+</body>
+</html>
+`;
+writeFileSync(new URL('index.html', OUT), index);
+
+const simple = (path, title, desc, h1, body, noindex = true) => {
+  mkdirSync(new URL('.' + path, OUT), { recursive: true });
+  writeFileSync(new URL('.' + path + 'index.html', OUT), `${head(`${title} | ${B.name}`, desc, path, noindex ? '\n<meta name="robots" content="noindex">' : '')}
+<body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>${h(h1)}</h1>${body}<p><a class="btn" href="/">${I.arrow}<span>Back to ${h(B.name)}</span></a></p></div></main>${foot}</body></html>\n`);
+};
+simple('/thanks/', 'Message sent', `Your message has reached ${B.name}. We reply within one working day.`, 'Thank you. Your message is with us.', `<p class="lead dark">${h(C.hours)} If it is urgent, ${wa ? `<a href="${h(wa)}" rel="noopener">send us a WhatsApp message</a>` : 'call us'}.</p>`);
+writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `This ${B.name} page does not exist. Everything about our work and how to reach us is on the home page.`, '/404', '\n<meta name="robots" content="noindex">')}
+<body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}</body></html>\n`);
+
+writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
+writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
+writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
+writeFileSync(new URL('site.webmanifest', OUT), JSON.stringify({ name: B.name, short_name: B.name, start_url: '/', display: 'standalone', background_color: '#f5f7f4', theme_color: '#0e3b35', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
+console.log(`built ${B.name} ${VERSION}: ${S.services.length} services, ${S.ledger.length} solved problems, ${SOCIAL.length} social links`);
