@@ -18,7 +18,9 @@ for (const p of pages) {
   if (/\p{Extended_Pictographic}/u.test(s)) fail.push(`${n}: emoji`);
 }
 const idx = readFileSync(join(dist, 'index.html'), 'utf8');
-if (!/data-netlify="true"/.test(idx) || !/name="form-name" value="project"/.test(idx)) fail.push('project form is not set up for Netlify Forms');
+if (!/<form class="form" name="project"[^>]+data-url="https:\/\/[a-z0-9]+\.supabase\.co" data-key="sb_publishable_/.test(idx)) fail.push('project form does not save to Supabase');
+if (/data-netlify/.test(idx)) fail.push('project form still uses Netlify Forms (its monthly limit can pause every site)');
+if (/sb_secret_|service_role/.test(idx)) fail.push('a secret key is in the page');
 for (const f of ['og.png', 'assets/img/logo-192.png', 'assets/img/logo-512.png', 'assets/img/apple-touch-icon.png', 'robots.txt', 'sitemap.xml', '_headers']) if (!existsSync(join(dist, f))) fail.push(`missing ${f}`);
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
 console.log(`checked ${pages.length} pages: all good`);

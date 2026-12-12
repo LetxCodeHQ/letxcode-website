@@ -1,12 +1,12 @@
 {
-  "_help": "Everything on the LextCode website comes from this file. Change a value on GitHub, press Commit changes, and both sites rebuild in about a minute. Leave a value empty (\"\") to hide it. See EDITING.md.",
+  "_help": "Everything on the LetxCode website comes from this file. Change a value on GitHub, press Commit changes, and both sites rebuild in about a minute. Leave a value empty (\"\") to hide it. See EDITING.md.",
   "brand": {
-    "name": "LextCode",
+    "name": "LetxCode",
     "tagline": "Software for the problems you are tired of solving by hand.",
-    "intro": "LextCode is a software team in Accra. You bring the slow, paper-heavy or error-prone job; we build the web app, portal or tool that does it, test it with the people who use it, and keep it running on hosting you can afford.",
+    "intro": "LetxCode is a software team in Accra. You bring the slow, paper-heavy or error-prone job; we build the web app, portal or tool that does it, test it with the people who use it, and keep it running on hosting you can afford.",
     "place": "Accra, Ghana",
-    "url": "https://lextcode.netlify.app",
-    "mirror": "https://lextcode.pages.dev",
+    "url": "https://letxcode.netlify.app",
+    "mirror": "https://letxcode.pages.dev",
     "founded": "2026"
   },
   "contact": {
@@ -15,8 +15,8 @@
     "phone_label": "050 258 6308",
     "whatsapp": "233594860601",
     "whatsapp_label": "059 486 0601",
-    "whatsapp_text": "Hello LextCode, I have a project I would like to talk about.",
-    "github": "https://github.com/LextCode",
+    "whatsapp_text": "Hello LetxCode, I have a project I would like to talk about.",
+    "github": "https://github.com/LetxCodeHQ",
     "linkedin": "https://www.linkedin.com/in/felix-freeman-asante-a3b6a6319",
     "instagram": "",
     "facebook": "",
@@ -149,12 +149,12 @@
         {
           "label": "TimeMaster Control Room",
           "url": "https://fka-tmaster-control.netlify.app",
-          "note": "For LextCode staff: sign-in needed"
+          "note": "For LetxCode staff: sign-in needed"
         },
         {
           "label": "TimeMaster Control Room (copy)",
           "url": "https://timemas-control.pages.dev",
-          "note": "For LextCode staff: sign-in needed"
+          "note": "For LetxCode staff: sign-in needed"
         },
         {
           "label": "About TimeMaster and its plans",
@@ -179,12 +179,12 @@
         {
           "label": "VoxPulse Engine Room",
           "url": "https://fka-voxpulse-engine.netlify.app",
-          "note": "For LextCode staff: sign-in needed"
+          "note": "For LetxCode staff: sign-in needed"
         },
         {
           "label": "VoxPulse Engine Room (copy)",
           "url": "https://fka-voxpulse-engine.pages.dev",
-          "note": "For LextCode staff: sign-in needed"
+          "note": "For LetxCode staff: sign-in needed"
         },
         {
           "label": "About VoxPulse and its plans",
@@ -197,12 +197,12 @@
       "group": "Downloads",
       "items": [
         {
-          "label": "LextCode Apps for Windows",
-          "url": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LextCodeApps-setup-x64.exe",
+          "label": "LetxCode Apps for Windows",
+          "url": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LetxCodeApps-setup-x64.exe",
           "note": "Install, update and remove all our apps. Windows 10 or 11, about 2 MB"
         },
         {
-          "label": "Every version of LextCode Apps",
+          "label": "Every version of LetxCode Apps",
           "url": "https://github.com/Zilentzoul/freeman-apps/releases",
           "note": ""
         }
@@ -222,16 +222,21 @@
           "note": "Portfolio, with a copy at ffasante.pages.dev"
         },
         {
-          "label": "LextCode on GitHub",
-          "url": "https://github.com/LextCode",
+          "label": "LetxCode on GitHub",
+          "url": "https://github.com/LetxCodeHQ",
           "note": ""
         },
         {
           "label": "This website (copy)",
-          "url": "https://lextcode.pages.dev",
+          "url": "https://letxcode.pages.dev",
           "note": ""
         }
       ]
     }
-  ]
+  ],
+  "enquiries": {
+    "_help": "Where the Start a project form saves. The publishable key is public by design: it can only call lx_submit_enquiry.",
+    "url": "https://yfzxoeukjgeedzwkmcgo.supabase.co",
+    "key": "sb_publishable_yDi5dLDHtEbFad_u1xw8Nw_NEruRDxH"
+  }
 }
