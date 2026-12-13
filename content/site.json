@@ -147,16 +147,6 @@
           "note": "The same app on Cloudflare, if the first is slow"
         },
         {
-          "label": "TimeMaster Control Room",
-          "url": "https://fka-tmaster-control.netlify.app",
-          "note": "For LetxCode staff: sign-in needed"
-        },
-        {
-          "label": "TimeMaster Control Room (copy)",
-          "url": "https://timemas-control.pages.dev",
-          "note": "For LetxCode staff: sign-in needed"
-        },
-        {
           "label": "About TimeMaster and its plans",
           "url": "https://fka-tmaster.netlify.app/about.html",
           "note": ""
@@ -175,16 +165,6 @@
           "label": "VoxPulse for schools (copy)",
           "url": "https://fka-voxpulse.pages.dev",
           "note": "The same app on Cloudflare, if the first is slow"
-        },
-        {
-          "label": "VoxPulse Engine Room",
-          "url": "https://fka-voxpulse-engine.netlify.app",
-          "note": "For LetxCode staff: sign-in needed"
-        },
-        {
-          "label": "VoxPulse Engine Room (copy)",
-          "url": "https://fka-voxpulse-engine.pages.dev",
-          "note": "For LetxCode staff: sign-in needed"
         },
         {
           "label": "About VoxPulse and its plans",
