@@ -7,10 +7,11 @@ LetxCode is a software team in Accra, Ghana. We build web apps, school systems, 
 - Website: <https://letxcode.netlify.app> (copy: <https://letxcode.pages.dev>)
 - Start a project: the form on the website, WhatsApp **059 486 0601**, or call **050 258 6308**
 
-## In daily use
+## What we run
 
 | | |
 |---|---|
+| [Sankofa Schools](https://sankofa-schools.netlify.app) | A school's registers, marks, report cards, quizzes and lessons in one place |
 | [VoxPulse](https://fka-voxpulse.netlify.app/about.html) | Online school elections, counted live and never traced |
 | [TimeMaster](https://fka-tmaster.netlify.app/about.html) | School timetables built in minutes, on every phone |
 | [LetxCode Apps](https://github.com/Zilentzoul/freeman-apps) | One Windows app to install, update and remove our apps |

@@ -27,37 +27,46 @@
   },
   "ledger": [
     {
-      "problem": "Prefect elections counted by hand, for a whole afternoon, with arguments at the end.",
-      "built": "VoxPulse",
-      "result": "Pupils vote on any phone with a one-time code; the count is live and nobody can see who voted for whom.",
-      "url": "https://fka-voxpulse.netlify.app/about.html"
+      "art": "registers",
+      "problem": "Attendance in one book, marks in another, and report cards copied out by hand every term.",
+      "built": "Sankofa Schools",
+      "result": "Registers, marks, report cards, quizzes and lessons in one place. Teachers, learners and parents each open their own page, on any phone.",
+      "url": "https://sankofa-schools.netlify.app",
+      "shot": "sankofa",
+      "alt": "A class register being marked in Sankofa Schools, and a learner's home page on a phone"
     },
     {
       "problem": "A school timetable that took a full holiday to draw, and still put one teacher in two classes.",
       "built": "TimeMaster",
       "result": "The whole week is built in minutes with no clashes, and every teacher, pupil and parent sees it on their phone.",
-      "url": "https://fka-tmaster.netlify.app/about.html"
+      "url": "https://fka-tmaster.netlify.app/about.html",
+      "art": "timetable",
+      "shot": "timemaster",
+      "alt": "A whole school's day in TimeMaster on a laptop, and a teacher's day on a phone"
     },
     {
-      "problem": "Stacks of quiz papers marked by hand every week.",
-      "built": "FKA Quiz Platform",
-      "result": "Timed quizzes marked the moment they are submitted, with a gradebook and report cards for the whole school.",
-      "url": ""
+      "problem": "Prefect elections counted by hand, for a whole afternoon, with arguments at the end.",
+      "built": "VoxPulse",
+      "result": "Pupils vote on any phone with a one-time code; the count is live and nobody can see who voted for whom.",
+      "url": "https://fka-voxpulse.netlify.app/about.html",
+      "art": "ballots",
+      "shot": "voxpulse",
+      "alt": "Live election results in VoxPulse on a laptop, and a ballot on a phone"
     }
   ],
   "services": [
     {
-      "icon": "app",
+      "icon": "screen",
       "name": "Web apps and portals",
       "text": "Sign-ins for staff, students, customers or members, each seeing only what is theirs. Works on cheap phones and weak networks."
     },
     {
       "icon": "school",
       "name": "School systems",
-      "text": "Timetables, elections, quizzes and results, fees and messages to parents. We already run these in Ghanaian schools."
+      "text": "Registers, report cards, timetables, elections, quizzes and messages to parents, made for Ghanaian schools."
     },
     {
-      "icon": "tools",
+      "icon": "stall",
       "name": "Business tools",
       "text": "Stock and sales records, bookings, invoices, Mobile Money and card payments, reports that add themselves up."
     },
@@ -67,12 +76,12 @@
       "text": "A fast site that tells people what you do, shows up in search, and sends enquiries straight to WhatsApp or email."
     },
     {
-      "icon": "shield",
+      "icon": "care",
       "name": "Looking after it",
       "text": "Hosting, backups, updates and fixes after launch, so the software keeps working long after we hand it over."
     },
     {
-      "icon": "teach",
+      "icon": "board",
       "name": "Training",
       "text": "Lessons for your staff on the system we build, and coding classes for schools, taught by a Computing teacher."
     }
@@ -105,7 +114,7 @@
     {
       "name": "Felix Freeman Asante",
       "role": "Founder and lead developer",
-      "bio": "Computing teacher at Faith Kids Academy of Excellence since 2022 and BSc Information Technology student at the University of Ghana. Builds and runs VoxPulse and TimeMaster.",
+      "bio": "Computing teacher at Faith Kids Academy of Excellence since 2022 and BSc Information Technology student at the University of Ghana. Builds and runs Sankofa Schools, TimeMaster and VoxPulse.",
       "url": "https://ffasante.netlify.app"
     }
   ],
@@ -133,6 +142,26 @@
     }
   ],
   "links": [
+    {
+      "group": "Sankofa Schools: records, lessons and report cards",
+      "items": [
+        {
+          "label": "Sankofa Schools",
+          "url": "https://sankofa-schools.netlify.app",
+          "note": "Teachers, learners, parents and school admins"
+        },
+        {
+          "label": "Sankofa Schools (copy)",
+          "url": "https://sankofa-schools.pages.dev",
+          "note": "The same site on Cloudflare, if the first is slow"
+        },
+        {
+          "label": "Plans and prices",
+          "url": "https://sankofa-schools.netlify.app/#/plans",
+          "note": ""
+        }
+      ]
+    },
     {
       "group": "TimeMaster: school timetables",
       "items": [
@@ -218,5 +247,6 @@
     "_help": "Where the Start a project form saves. The publishable key is public by design: it can only call lx_submit_enquiry.",
     "url": "https://yfzxoeukjgeedzwkmcgo.supabase.co",
     "key": "sb_publishable_yDi5dLDHtEbFad_u1xw8Nw_NEruRDxH"
-  }
+  },
+  "ledger_note": "We also built and run the quiz platform at Faith Kids Academy of Excellence, where quizzes are marked the moment they are handed in."
 }

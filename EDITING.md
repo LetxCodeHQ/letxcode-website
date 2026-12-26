@@ -23,3 +23,9 @@ Every **Start a project** message is kept in Netlify: Projects → letxcode → 
 ## Your own domain
 
 When you buy letxcode.com (or .com.gh), add it in Netlify under **Domain management**, then change `brand.url` here.
+
+## The hand-drawn pictures
+
+They are made when the site is built (`scripts/sketch.mjs`), so there is nothing to upload. To change one, change its name in `content/site.json` (`art` or `icon`). The names: box, brackets, book, board, camera, care, clock, globe, paper, pencil, school, screen, stall, and the wide ones ballots, registers, timetable. A name that doesn't exist stops the build and says so.
+
+The app screens are in `src/assets/img/` as `<app>-laptop.webp` (1240 x 775) and `<app>-phone.webp` (540 x 1108). Replace a file with one of the same name and size to update it.

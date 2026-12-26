@@ -1,3 +1,10 @@
+// The drawings: each comes alive for four seconds the first time it is on screen, and again when a mouse passes over it. Then it rests.
+(() => {
+  const all = [...document.querySelectorAll('.sk')]; if (!all.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const play = e => e.classList.add('on');
+  const eye = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { eye.unobserve(x.target); play(x.target); } }), { threshold: .5 });
+  all.forEach(e => { eye.observe(e); e.addEventListener('animationend', () => e.classList.remove('on')); (e.closest('li, .hero-art') || e).addEventListener('pointerenter', ev => { if (ev.pointerType === 'mouse') play(e); }); });
+})();
 // LetxCode: "Join the team" buttons pick that topic, and the form saves to Supabase (lx_submit_enquiry).
 (() => {
   const form = document.querySelector('form[name=project]');
