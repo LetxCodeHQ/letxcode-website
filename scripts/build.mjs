@@ -1,5 +1,6 @@
 // Builds the LetxCode website from content/site.json into dist/. Run: node scripts/build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { svg, ART } from './sketch.mjs';
 const root = new URL('../', import.meta.url);
 const S = JSON.parse(readFileSync(new URL('content/site.json', root), 'utf8'));
 const VERSION = JSON.parse(readFileSync(new URL('package.json', root), 'utf8')).version;
@@ -12,6 +13,8 @@ const B = S.brand, C = S.contact;
 const today = new Date().toISOString().slice(0, 10);
 const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C.whatsapp_text || '')}` : '';
 
+// a hand-drawn picture that seems to be drawn again while you look, then rests (sketch.mjs)
+const sk = (n, cls = '') => { if (!ART[n]) throw new Error(`no drawing called ${n}`); return `<span class="sk sk-${n}${cls && ' ' + cls}" aria-hidden="true">${svg(n, { shake: ART[n][1] > 100 ? 2 : 2.4 })}</span>`; };
 const line = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I = {
   app: line('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/>'),
@@ -69,7 +72,7 @@ const foot = `<footer class="foot"><div class="wrap foot-in">
     ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
     ${C.email ? `<li><a href="mailto:${h(C.email)}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
   </ul></div>
-  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
+  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://sankofa-schools.netlify.app" rel="noopener">${I.arrow}<span>Sankofa Schools</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
   ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
 </div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
 
@@ -82,36 +85,39 @@ ${top}
     <h1>${h(B.tagline)}</h1>
     <p class="lead">${h(B.intro)}</p>
     <div class="ctas">
-      <a class="btn hot" href="#start">${I.arrow}<span>Start a project</span></a>
+      <a class="btn hot" href="#start">Start a project</a>
       ${wa ? `<a class="btn ghost" href="${h(wa)}" rel="noopener">${I.wa}<span>Chat on WhatsApp</span></a>` : ''}
     </div>
     <p class="reply">${h(C.hours)}</p>
   </div>
+  <div class="hero-art">${sk('desk')}<img class="phone" src="/assets/img/timemaster-phone.webp" width="540" height="1108" alt="The same timetable in TimeMaster, on a teacher's phone" fetchpriority="high"></div>
 </div></section>
 
-<section class="work" id="work" aria-labelledby="work-h"><div class="wrap">
-  <h2 id="work-h">Problems we have already solved</h2>
-  <p class="sub">Each one started as a job someone did by hand. Each one is in daily use.</p>
-  <ol class="ledger">
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="wrap work-top"><h2 id="work-h">Problems we have already solved</h2></div>
+  <ol class="split">
     ${S.ledger.map(r => `<li>
-      <p class="was"><span class="lbl">Before</span>${h(r.problem)}</p>
+      <div class="hand"><div class="half">${sk(r.art)}<p><span class="lbl">By hand</span>${h(r.problem)}</p></div></div>
+      <div class="soft"><div class="half">
+        <div class="devices"><img class="laptop" src="/assets/img/${h(r.shot)}-laptop.webp" width="1240" height="775" alt="${h(r.alt)}" loading="lazy" decoding="async"><img class="phone" src="/assets/img/${h(r.shot)}-phone.webp" width="540" height="1108" alt="" loading="lazy" decoding="async"></div>
+        <h3><a href="${h(r.url)}" rel="noopener">${h(r.built)}</a></h3><p>${h(r.result)}</p></div></div>
       <span class="joint" aria-hidden="true">${logo}</span>
-      <div class="now"><span class="lbl">What we built</span><h3>${r.url ? `<a href="${h(r.url)}" rel="noopener">${h(r.built)}</a>` : h(r.built)}</h3><p>${h(r.result)}</p></div>
     </li>`).join('')}
   </ol>
-</div></section>
+  ${S.ledger_note ? `<p class="wrap work-note">${h(S.ledger_note)}</p>` : ''}
+</section>
 
 <section class="services" id="services" aria-labelledby="svc-h"><div class="wrap">
   <h2 id="svc-h">What we build</h2>
   <ul class="svc">
-    ${S.services.map(s => `<li><span class="ic">${I[s.icon] || I.app}</span><h3>${h(s.name)}</h3><p>${h(s.text)}</p></li>`).join('')}
+    ${S.services.map(s => `<li>${sk(ART[s.icon] ? s.icon : 'screen')}<div><h3>${h(s.name)}</h3><p>${h(s.text)}</p></div></li>`).join('')}
   </ul>
 </div></section>
 
 <section class="how" id="how" aria-labelledby="how-h"><div class="wrap how-in">
   <div>
     <h2 id="how-h">How we work</h2>
-    <ol class="steps">${S.steps.map(s => `<li><h3>${h(s.name)}</h3><p>${h(s.text)}</p></li>`).join('')}</ol>
+    <ol class="steps">${S.steps.map(s => `<li>${sk('ring', 'num')}<h3>${h(s.name)}</h3><p>${h(s.text)}</p></li>`).join('')}</ol>
   </div>
   <aside class="promises" aria-labelledby="pr-h"><h3 id="pr-h">On every project</h3><ul>${S.promises.map(p => `<li>${I.check}<span>${h(p)}</span></li>`).join('')}</ul></aside>
 </div></section>
@@ -119,7 +125,7 @@ ${top}
 <section class="team" id="team" aria-labelledby="team-h"><div class="wrap team-in">
   <div>
     <h2 id="team-h">The team</h2>
-    ${S.team.map(m => `<div class="member"><span class="av" aria-hidden="true">${h(m.name.split(' ').map(w => w[0]).slice(0, 2).join(''))}</span><div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}
+    ${S.team.map(m => `<div class="member">${sk('brackets')}<div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}
   </div>
   <div class="join"><h3>Join ${h(B.name)}</h3><p>${h(S.join)}</p><a class="btn ghost" href="#start" data-topic="join">${I.arrow}<span>Tell us about yourself</span></a></div>
 </div></section>
@@ -171,12 +177,12 @@ writeFileSync(new URL('index.html', OUT), index);
 const simple = (path, title, desc, h1, body, noindex = true) => {
   mkdirSync(new URL('.' + path, OUT), { recursive: true });
   writeFileSync(new URL('.' + path + 'index.html', OUT), `${head(`${title} | ${B.name}`, desc, path, noindex ? '\n<meta name="robots" content="noindex">' : '')}
-<body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>${h(h1)}</h1>${body}<p><a class="btn" href="/">${I.arrow}<span>Back to ${h(B.name)}</span></a></p></div></main>${foot}</body></html>\n`);
+<body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>${h(h1)}</h1>${body}<p><a class="btn" href="/">${I.arrow}<span>Back to ${h(B.name)}</span></a></p></div></main>${foot}<script src="/assets/site.js?v=${VERSION}" defer></script></body></html>\n`);
 };
-simple('/links/', 'Links', `Every LetxCode app and download in one place: TimeMaster, VoxPulse, LetxCode Apps for Windows and more.`, 'Every app, in one place', `<p class="lead dark">Each app has a second copy on Cloudflare. If one address is slow or down, use the other.</p>${(S.links || []).map(g => `<section class="lgroup"><h2>${h(g.group)}</h2><ul class="links">${g.items.map(i => `<li><a href="${h(i.url)}" rel="noopener"><span class="lt">${h(i.label)}</span><span class="lu">${h(i.url.replace('https://', '').replace(/\/$/, ''))}</span></a>${i.note ? `<p>${h(i.note)}</p>` : ''}</li>`).join('')}</ul></section>`).join('')}`, false);
+simple('/links/', 'Links', `Every LetxCode app and download in one place: Sankofa Schools, TimeMaster, VoxPulse, LetxCode Apps for Windows and more.`, 'Every app, in one place', `<p class="lead dark">Each app has a second copy on Cloudflare. If one address is slow or down, use the other.</p>${(S.links || []).map(g => `<section class="lgroup"><h2>${h(g.group)}</h2><ul class="links">${g.items.map(i => `<li><a href="${h(i.url)}" rel="noopener"><span class="lt">${h(i.label)}</span><span class="lu">${h(i.url.replace('https://', '').replace(/\/$/, ''))}</span></a>${i.note ? `<p>${h(i.note)}</p>` : ''}</li>`).join('')}</ul></section>`).join('')}`, false);
 simple('/thanks/', 'Message sent', `Your message has reached ${B.name}. We reply within one working day.`, 'Thank you. Your message is with us.', `<p class="lead dark">${h(C.hours)} If it is urgent, ${wa ? `<a href="${h(wa)}" rel="noopener">send us a WhatsApp message</a>` : 'call us'}.</p>`);
 writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `This ${B.name} page does not exist. Everything about our work and how to reach us is on the home page.`, '/404', '\n<meta name="robots" content="noindex">')}
-<body>${top}<main id="main" class="page"><div class="wrap narrow"><h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}</body></html>\n`);
+<body>${top}<main id="main" class="page"><div class="wrap narrow">${sk('paper')}<h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}<script src="/assets/site.js?v=${VERSION}" defer></script></body></html>\n`);
 
 writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
