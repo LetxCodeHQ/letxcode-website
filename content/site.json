@@ -118,7 +118,8 @@
       "url": "https://ffasante.netlify.app"
     }
   ],
-  "join": "We are growing. If you design, build or test software and want to work on real problems for real users, tell us about yourself through the form below.",
+  "join": "We are growing. If you design, build or test software and want to work on real problems for real users, tell us about yourself. We read every request and answer by email.",
+  "join_url": "https://join-letxcode.netlify.app",
   "faq": [
     {
       "q": "How much does a project cost?",
@@ -245,8 +246,8 @@
   ],
   "enquiries": {
     "_help": "Where the Start a project form saves. The publishable key is public by design: it can only call lx_submit_enquiry.",
-    "url": "https://yfzxoeukjgeedzwkmcgo.supabase.co",
-    "key": "sb_publishable_yDi5dLDHtEbFad_u1xw8Nw_NEruRDxH"
+    "url": "https://vzxizzehiqqtnurjqzoj.supabase.co",
+    "key": "sb_publishable_SCdMt23EPCTyw6e_gjQIVQ_VWuiPhIP"
   },
   "ledger_note": "We also built and run the quiz platform at Faith Kids Academy of Excellence, where quizzes are marked the moment they are handed in."
 }
