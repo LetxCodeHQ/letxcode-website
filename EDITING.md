@@ -18,7 +18,7 @@ Everything on the site comes from **`content/site.json`**.
 
 ## Enquiries from the form
 
-Every **Start a project** message is kept in Netlify: Projects → letxcode → **Forms** → *project*. Netlify also emails each one to the address set under Project configuration → Notifications → Emails.
+Every message from the form is kept in LetxCode's own database. Read and answer them on the **desk**: <https://join-letxcode.netlify.app/desk/>. Sign in with your LetxCode Engine Room username and password. You also get an email for each one. The join page and the desk live in the repository `Zilentzoul/Join-LetxCode`; `join_url` in `content/site.json` is where the **Join LetxCode** button goes.
 
 ## Your own domain
 

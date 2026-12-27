@@ -127,7 +127,7 @@ ${top}
     <h2 id="team-h">The team</h2>
     ${S.team.map(m => `<div class="member">${sk('brackets')}<div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}
   </div>
-  <div class="join"><h3>Join ${h(B.name)}</h3><p>${h(S.join)}</p><a class="btn ghost" href="#start" data-topic="join">${I.arrow}<span>Tell us about yourself</span></a></div>
+  <div class="join"><h3>Join ${h(B.name)}</h3><p>${h(S.join)}</p><a class="btn ghost" ${S.join_url ? `href="${h(S.join_url)}" rel="noopener"` : 'href="#start" data-topic="join"'}>${I.arrow}<span>Tell us about yourself</span></a></div>
 </div></section>
 
 <section class="start" id="start" aria-labelledby="start-h"><div class="wrap start-in">

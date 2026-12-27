@@ -105,3 +105,7 @@ revoke all on function public.lx_notify_to(text) from public, anon, authenticate
 
 comment on table public.lx_enquiries is 'LetxCode website: Start a project enquiries. Set status as you go: new, replied, quoted, won, lost, spam.';
 select 'LetxCode enquiries are ready' as result;
+
+-- ── 27 December 2026 (website 2.1.0) ──
+-- The form now saves to LetxCode's own database (repository Join-LetxCode), where the desk reads and answers. The function above stays for phones that
+-- still hold the old page: it saves here and passes the request on to LetxCode's database. Migration: letxcode_enquiries_pass_on_to_the_letxcode_database.
