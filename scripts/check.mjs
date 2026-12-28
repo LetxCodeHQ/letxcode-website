@@ -23,6 +23,7 @@ if (!/data-url="https:\/\/vzxizzehiqqtnurjqzoj\.supabase\.co"/.test(idx)) fail.p
 if (!/<a class="btn ghost" href="https:\/\/join-letxcode\./.test(idx)) fail.push('Join LetxCode does not open the join page');
 if (/data-netlify/.test(idx)) fail.push('project form still uses Netlify Forms (its monthly limit can pause every site)');
 if (/sb_secret_|service_role/.test(idx)) fail.push('a secret key is in the page');
-for (const f of ['og.png', 'assets/img/logo-192.png', 'assets/img/logo-512.png', 'assets/img/apple-touch-icon.png', 'robots.txt', 'sitemap.xml', '_headers']) if (!existsSync(join(dist, f))) fail.push(`missing ${f}`);
+for (const f of ['og.png', 'assets/img/logo-192.png', 'assets/img/logo-512.png', 'assets/img/apple-touch-icon.png', 'robots.txt', 'sitemap.xml', '_headers', 'version.json']) if (!existsSync(join(dist, f))) fail.push(`missing ${f}`);
+if (!/Strict-Transport-Security: max-age=31536000/.test(readFileSync(join(dist, '_headers'), 'utf8'))) fail.push('phones are not told to keep to https');
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
 console.log(`checked ${pages.length} pages: all good`);
