@@ -15,12 +15,20 @@ for (const p of pages) {
     if (!existsSync(f)) fail.push(`${n}: missing ${ref}`);
   }
   if (/<script[^>]+src="https?:|<link[^>]+rel="(stylesheet|preload|icon)"[^>]+href="https?:/.test(s)) fail.push(`${n}: loads from another site`);
+  if (/<[^>]+\sstyle=|<style/.test(s)) fail.push(`${n}: a style in the page, which the security policy blocks`);
   if (/\p{Extended_Pictographic}/u.test(s)) fail.push(`${n}: emoji`);
 }
 const idx = readFileSync(join(dist, 'index.html'), 'utf8');
 if (!/<form class="form" name="project"[^>]+data-url="https:\/\/[a-z0-9]+\.supabase\.co" data-key="sb_publishable_/.test(idx)) fail.push('project form does not save to Supabase');
 if (!/data-url="https:\/\/vzxizzehiqqtnurjqzoj\.supabase\.co"/.test(idx)) fail.push('project form does not save to the LetxCode database, where the desk reads it');
 if (!/<a class="btn ghost" href="https:\/\/join-letxcode\./.test(idx)) fail.push('Join LetxCode does not open the join page');
+for (const c of JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8')).concepts || []) {
+  const f = join(dist, 'work', c.slug, 'index.html'), s = existsSync(f) ? readFileSync(f, 'utf8') : '';
+  if (!s) fail.push(`no page for the ${c.name} concept`);
+  if (!/not client work/.test(s) || !/invented/.test(s)) fail.push(`${c.name}: the page must say it is invented and not client work`);
+  if (!idx.includes(`href="/work/${c.slug}/"`)) fail.push(`${c.name}: no link from the home page`);
+  if (!existsSync(join(dist, `assets/img/${c.shot}-share.png`))) fail.push(`${c.name}: no share picture`);
+}
 if (/data-netlify/.test(idx)) fail.push('project form still uses Netlify Forms (its monthly limit can pause every site)');
 if (/sb_secret_|service_role/.test(idx)) fail.push('a secret key is in the page');
 for (const f of ['og.png', 'assets/img/logo-192.png', 'assets/img/logo-512.png', 'assets/img/apple-touch-icon.png', 'robots.txt', 'sitemap.xml', '_headers', 'version.json']) if (!existsSync(join(dist, f))) fail.push(`missing ${f}`);

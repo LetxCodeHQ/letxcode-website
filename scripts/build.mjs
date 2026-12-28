@@ -44,7 +44,7 @@ const ld = {
   knowsAbout: S.services.map(s => s.name),
 };
 
-const head = (title, desc, path, extra = '') => `<!doctype html>
+const head = (title, desc, path, extra = '', og = '/og.png') => `<!doctype html>
 <html lang="en-GH">
 <head>
 <meta charset="utf-8">
@@ -53,7 +53,7 @@ const head = (title, desc, path, extra = '') => `<!doctype html>
 <meta name="description" content="${h(desc)}">
 <link rel="canonical" href="${B.url}${path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${h(B.name)}"><meta property="og:url" content="${B.url}${path}">
-<meta property="og:title" content="${h(title)}"><meta property="og:description" content="${h(desc)}"><meta property="og:image" content="${B.url}/og.png">
+<meta property="og:title" content="${h(title)}"><meta property="og:description" content="${h(desc)}"><meta property="og:image" content="${B.url}${og}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e3b35">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
@@ -75,6 +75,37 @@ const foot = `<footer class="foot"><div class="wrap foot-in">
   <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://sankofa-schools.netlify.app" rel="noopener">${I.arrow}<span>Sankofa Schools</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
   ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
 </div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
+
+// design concepts: a page each in /work/<slug>/, made of pictures only. The width and height are read from the picture
+const MODES = [['light', 'Light'], ['dark', 'Dark'], ['large', 'Large text']];
+const pic = (c, s, [m, label], cls = '') => {
+  const f = `/assets/img/${c.shot}-${s.file}-${m}.webp`, b = readFileSync(new URL('src' + f, root));
+  if (b.toString('latin1', 12, 16) !== 'VP8 ') throw new Error(`${f} must be a plain (lossy) WebP picture`);
+  return `<img class="phone${cls}" src="${f}" width="${b.readUInt16LE(26) & 0x3fff}" height="${b.readUInt16LE(28) & 0x3fff}" alt="${h(`${s.name} of the ${c.name} concept, ${label.toLowerCase()}`)}" loading="lazy" decoding="async">`;
+};
+const CONCEPTS = S.concepts || [];
+const concept = c => {
+  const row = s => `<div class="modes" tabindex="0" role="group" aria-label="${h(s.name)}, drawn three ways">${MODES.map(m => `<figure><figcaption>${m[1]}</figcaption>${pic(c, s, m)}</figure>`).join('')}</div>`;
+  const path = `/work/${c.slug}/`;
+  mkdirSync(new URL('.' + path, OUT), { recursive: true });
+  writeFileSync(new URL('.' + path + 'index.html', OUT), `${head(`${c.name}: a design concept | ${B.name}`, `${c.title}. ${c.intro}`, path, '', `/assets/img/${c.shot}-share.png`)}
+<body>
+${top}
+<main id="main" class="case">
+<section class="case-top"><div class="wrap"><h1>${h(c.title)}</h1><p class="lead">${h(c.intro)}</p><p class="case-note">${h(c.note)}</p>${row(c.screens[0])}</div></section>
+<section class="case-part"><div class="wrap"><h2>Four rules behind every screen</h2><div class="rules">${c.rules.map((r, i) => `<div><h3>${h(r.name)}</h3><p>${h(r.text)}</p>${i ? '' : `<dl class="bars">${c.bars.map(([n, v]) => `<div><dt>${h(n)}</dt><dd>${v}%</dd><svg viewBox="0 0 100 4" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="4"/><rect class="v" width="${v}" height="4"/></svg></div>`).join('')}</dl>`}</div>`).join('')}</div></div></section>
+${c.screens.slice(1).map((s, i) => `<section class="case-part${i % 2 ? '' : ' tint'}"><div class="wrap"><h2>${h(s.title)}</h2><p class="lead">${h(s.text)}</p>${row(s)}</div></section>`).join('\n')}
+<section class="case-part offer"><div class="wrap offer-in"><div><h2>${h(c.offer_title)}</h2><div class="ctas"><a class="btn hot" href="/#start">Start a project</a>${wa ? `<a class="btn ghost" href="${h(wa)}" rel="noopener">${I.wa}<span>Chat on WhatsApp</span></a>` : ''}</div></div>
+<ul>${c.offer.map(o => `<li><h3>${h(o.name)}</h3><p>${h(o.text)}</p></li>`).join('')}</ul></div>
+<div class="wrap case-end small"><p>${h(c.checked)}</p><p>${h(c.rights)}</p></div></section>
+</main>
+${foot}
+<script src="/assets/site.js?v=${VERSION}" defer></script>
+</body>
+</html>
+`);
+};
+CONCEPTS.forEach(concept);
 
 const index = `${head(`${B.name}: software built for your problem, in Accra`, `${B.name} is a software team in Accra building web apps, school systems, business tools and websites for schools, businesses and organisations. Tell us the problem and get a fixed quote.`, '/', `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`)}
 <body>
@@ -105,6 +136,7 @@ ${top}
     </li>`).join('')}
   </ol>
   ${S.ledger_note ? `<p class="wrap work-note">${h(S.ledger_note)}</p>` : ''}
+  ${CONCEPTS.map(c => `<div class="concept"><div class="wrap concept-in"><div><p class="lbl">Design concept</p><h3>${h(c.title)}</h3><p>${h(c.home)}</p><a class="btn ghost" href="/work/${h(c.slug)}/">${I.arrow}<span>See the ${h(c.name)} screens</span></a></div><div class="peek">${MODES.map(m => pic(c, c.screens[0], m)).join('')}</div></div></div>`).join('')}
 </section>
 
 <section class="services" id="services" aria-labelledby="svc-h"><div class="wrap">
@@ -185,7 +217,7 @@ writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `T
 <body>${top}<main id="main" class="page"><div class="wrap narrow">${sk('paper')}<h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}<script src="/assets/site.js?v=${VERSION}" defer></script></body></html>\n`);
 
 writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
-writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url></urlset>\n`);
+writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url>${CONCEPTS.map(c => `<url><loc>${B.url}/work/${c.slug}/</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>\n`);
 writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' ${S.enquiries.url}; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 writeFileSync(new URL('version.json', OUT), JSON.stringify({ app: B.name, version: VERSION }) + '\n');   // the apps hub and the nightly check read it
 writeFileSync(new URL('site.webmanifest', OUT), JSON.stringify({ name: B.name, short_name: B.name, start_url: '/', display: 'standalone', background_color: '#f5f7f4', theme_color: '#0e3b35', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));

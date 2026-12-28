@@ -54,6 +54,37 @@
       "alt": "Live election results in VoxPulse on a laptop, and a ballot on a phone"
     }
   ],
+  "concepts": [
+    {
+      "slug": "anidaso-savings",
+      "shot": "anidaso",
+      "name": "Anidaso Savings",
+      "title": "A savings app that is easy to read on any phone",
+      "home": "One app for an invented bank, drawn three ways: light, dark and large text. See how we make a busy money app clear on a small screen.",
+      "intro": "One set of screens in light, dark and large text. Each is drawn so that people can see what they have, and what to do next, in one look.",
+      "note": "This is our own design concept, not client work. Anidaso Savings is an invented bank, so every name and figure is made up.",
+      "rules": [
+        { "name": "A bar is as long as its number", "text": "Money apps lose trust when a chart is wrong. Here each bar fills exactly its own share." },
+        { "name": "Every figure gets its own line", "text": "Prices and returns are never squeezed into one row, so no number runs into the next and no name is cut short." },
+        { "name": "The title stays put", "text": "Words never slide under the phone's clock or battery, however far someone scrolls." },
+        { "name": "One main button", "text": "The best next step is filled with colour. Everything else is quieter, so nobody has to guess." }
+      ],
+      "bars": [["Treasury bills", 62], ["Fixed deposits", 28], ["Cash", 10]],
+      "screens": [
+        { "file": "home", "name": "Home screen", "title": "", "text": "" },
+        { "file": "goals", "name": "Goals screen", "title": "Goals show the next step, not only the problem", "text": "When a goal falls behind, the screen says by how much and offers the monthly amount that puts it right." },
+        { "file": "fund", "name": "Fund page", "title": "The fund page still works when the words grow", "text": "In large text, labels move above their figures and buttons take the full width. Nothing is hidden or cut." }
+      ],
+      "offer_title": "What we can do for your app",
+      "offer": [
+        { "name": "Phone review", "text": "Your main screens checked on small and large phones, with a ranked list of fixes." },
+        { "name": "Redesign", "text": "New screens in your own colours, tried out with real users." },
+        { "name": "Help while you build", "text": "Working beside your developers until the new screens are live." }
+      ],
+      "checked": "Checked at three phone widths, 320 to 430 pixels, for cut words and weak contrast. These are drawings and have not been tried with users yet.",
+      "rights": "Drawn with the Human UI Kit by Felix Freeman Asante. The screens and the kit may not be copied or reused without written approval from the owner."
+    }
+  ],
   "services": [
     {
       "icon": "screen",
