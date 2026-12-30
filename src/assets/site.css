@@ -56,10 +56,13 @@ svg.solid{fill:currentColor;stroke:none}
 .team{padding:clamp(56px,8vw,96px) 0}
 .team-in{display:grid;gap:30px}
 @media (min-width:900px){.team-in{grid-template-columns:1.4fr 1fr;align-items:end}}
-.member{display:flex;gap:18px;margin-top:26px}
-.member h3{font-size:24px}.member h3 a{color:var(--ink)}
+.mates{display:grid;gap:30px 28px;margin-top:30px}.mate{display:grid;grid-template-columns:104px minmax(0,1fr);gap:20px;align-items:start;align-content:start}.mate h3{font-size:24px;overflow-wrap:anywhere}.mate h3 a{color:var(--ink)}.mate p{margin:0 0 4px;color:var(--ink-2)}.mate .role{margin:3px 0 7px;color:#b83c14}
+.mpic{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:22%;overflow:hidden;background:var(--mint);color:var(--deep);font:700 34px Bricolage,sans-serif}.mpic img{display:block;width:100%;height:100%;object-fit:cover}
+.mpic.none::before,.mpic.none::after{content:"";position:absolute;top:50%;width:15%;aspect-ratio:1;border:solid var(--deep);border-width:4px 4px 0 0;border-radius:2px}.mpic.none::before{left:4%;transform:translateY(-50%) rotate(45deg)}.mpic.none::after{right:4%;border-color:var(--coral);transform:translateY(-50%) rotate(-135deg)}
+@media (min-width:900px){.team-in[data-n="1"]{align-items:end}.team-in[data-n="1"] .mate{grid-template-columns:150px minmax(0,1fr)}.team-in[data-n="2"]{align-items:start}.team-in:not([data-n="1"],[data-n="2"]){grid-template-columns:minmax(0,1fr);gap:56px}.team-in:not([data-n="1"],[data-n="2"]) .join{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 40px;align-items:center}.team-in:not([data-n="1"],[data-n="2"]) .join p{margin:0}}
+@media (min-width:640px){.team-in:not([data-n="1"],[data-n="2"]) .mates{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}.team-in:not([data-n="1"],[data-n="2"]) .mate{grid-template-columns:minmax(0,1fr);gap:16px}.team-in:not([data-n="1"],[data-n="2"]) .mpic{font-size:64px;border-radius:16%}.team-in:not([data-n="1"],[data-n="2"]) .mpic.none::before,.team-in:not([data-n="1"],[data-n="2"]) .mpic.none::after{border-width:9px 9px 0 0;border-radius:3px}}
+@media (min-width:980px){.team-in[data-n="3"] .mates,.team-in[data-n="5"] .mates,.team-in[data-n="6"] .mates,.team-in[data-n="7"] .mates{grid-template-columns:repeat(3,minmax(0,1fr))}.team-in[data-n="4"] .mates{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .role{margin:2px 0 6px;color:var(--coral-2);font-weight:600}
-.member p{margin:0 0 4px;color:var(--ink-2)}
 .join{border-top:3px solid var(--ink);padding-top:20px}
 .join h3{font-size:22px}.join p{color:var(--ink-2)}
 
@@ -167,9 +170,7 @@ details p{margin:0 0 16px;color:var(--ink-2)}
 @media (min-width:820px){.svc{grid-template-columns:1fr 1fr;gap:44px 72px}}
 .svc li{display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:start}
 .svc h3{font-size:24px;margin:8px 0 6px}.svc p{margin:0;color:var(--ink-2)}
-.member .sk{width:92px}
 .page .sk{width:120px;margin-bottom:12px}
-.member .sk{align-self:start;margin-top:2px}
 
 /* 2.2.0: design concepts (/work/<slug>/) and their strip on the home page */
 .concept{background:#fff;border-top:1px solid var(--line);overflow:hidden}
@@ -196,3 +197,4 @@ details p{margin:0 0 16px;color:var(--ink-2)}
 .offer ul{list-style:none;margin:0;padding:0}.offer li{border-top:1px solid var(--line);padding:18px 0}
 @media (min-width:900px){.offer-in{grid-template-columns:1fr 1.1fr;gap:64px}}
 .case-end{color:var(--ink-2);padding-top:26px}.case-end p{margin:0 0 8px;max-width:80ch}
+@media (max-width:359px){.mate{grid-template-columns:72px minmax(0,1fr);gap:14px}.mate h3{font-size:20px}.mpic{font-size:24px}}@media (max-width:299px){.top-in{flex-wrap:wrap;gap:8px}main *,footer *{min-width:0}form .two,form>*{grid-template-columns:minmax(0,1fr)!important;max-width:100%}form input,form select,form textarea{width:100%}.svc li{grid-template-columns:56px minmax(0,1fr);overflow-wrap:anywhere}main a,footer a{overflow-wrap:anywhere}}
