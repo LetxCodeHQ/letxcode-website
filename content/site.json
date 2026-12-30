@@ -1,4 +1,5 @@
 {
+  "help_url": "https://letxcode-team.netlify.app/help/",
   "_help": "Everything on the LetxCode website comes from this file. Change a value on GitHub, press Commit changes, and both sites rebuild in about a minute. Leave a value empty (\"\") to hide it. See EDITING.md.",
   "brand": {
     "name": "LetxCode",
