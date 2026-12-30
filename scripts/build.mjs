@@ -73,7 +73,7 @@ const foot = `<footer class="foot"><div class="wrap foot-in">
     ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
     ${C.email ? `<li><a href="mailto:${h(C.email)}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
   </ul></div>
-  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://sankofa-schools.netlify.app" rel="noopener">${I.arrow}<span>Sankofa Schools</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
+  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="${h(S.help_url)}" rel="noopener">${I.arrow}<span>Get help with an app</span></a></li><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://sankofa-schools.netlify.app" rel="noopener">${I.arrow}<span>Sankofa Schools</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
   ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
 </div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
 
@@ -108,8 +108,10 @@ ${foot}
 };
 CONCEPTS.forEach(concept);
 
-const index = `${head(`${B.name}: software built for your problem, in Accra`, `${B.name} is a software team in Accra building web apps, school systems, business tools and websites for schools, businesses and organisations. Tell us the problem and get a fixed quote.`, '/', `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`)}
+const index = `${head(`${B.name}: software built for your problem, in Accra`, `${B.name} is a software team in Accra building web apps, school systems, business tools and websites for schools, businesses and organisations. Tell us the problem and get a fixed quote.`, '/', `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n<link rel="stylesheet" href="/assets/open.css?v=${VERSION}">`)}
 <body>
+<div class="launch" id="launch" aria-hidden="true" data-ready="#main" data-to=".top .brand svg"><div class="launch-bg"></div><div class="launch-in"><div class="launch-mark"><i></i><svg class="o-l" viewBox="0 0 64 64"><path d="M14 20 30 32 14 44"/></svg><svg class="o-r" viewBox="0 0 64 64"><path d="M50 20 34 32 50 44"/></svg></div><div class="launch-words"><p class="launch-name">${h(B.name)}</p><p class="launch-line">${h(B.opening || B.place)}</p></div></div><p class="launch-wait">Still opening. The connection is slow.</p></div>
+<script src="/assets/open.js?v=${VERSION}"></script>
 ${top}
 <main id="main">
 <section class="hero"><div class="wrap hero-in">
