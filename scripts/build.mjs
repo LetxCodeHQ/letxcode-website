@@ -15,6 +15,7 @@ const wa = C.whatsapp ? `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(C
 
 // a hand-drawn picture that seems to be drawn again while you look, then rests (sketch.mjs)
 const sk = (n, cls = '') => { if (!ART[n]) throw new Error(`no drawing called ${n}`); return `<span class="sk sk-${n}${cls && ' ' + cls}" aria-hidden="true">${svg(n, { shake: ART[n][1] > 100 ? 2 : 2.4 })}</span>`; };
+const letters = s => { const w = String(s || '?').trim().split(/\s+/); return ((w[0]?.[0] || '?') + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
 const line = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const I = {
   app: line('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 13h5M7 16h8"/>'),
@@ -154,10 +155,10 @@ ${top}
   <aside class="promises" aria-labelledby="pr-h"><h3 id="pr-h">On every project</h3><ul>${S.promises.map(p => `<li>${I.check}<span>${h(p)}</span></li>`).join('')}</ul></aside>
 </div></section>
 
-<section class="team" id="team" aria-labelledby="team-h"><div class="wrap team-in">
+<section class="team" id="team" aria-labelledby="team-h"><div class="wrap team-in" data-n="${Math.min(S.team.length, 7)}">
   <div>
     <h2 id="team-h">The team</h2>
-    ${S.team.map(m => `<div class="member">${sk('brackets')}<div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}
+    <div class="mates" data-n="${Math.min(S.team.length, 7)}">${S.team.map(m => `<div class="mate"><span class="mpic${m.photo ? '' : ' none'}" aria-hidden="true">${m.photo ? `<img src="${h(m.photo)}" alt="" width="640" height="640" loading="lazy" decoding="async">` : h(letters(m.name))}</span><div><h3>${m.url ? `<a href="${h(m.url)}" rel="noopener">${h(m.name)}</a>` : h(m.name)}</h3><p class="role">${h(m.role)}</p><p>${h(m.bio)}</p></div></div>`).join('')}</div>
   </div>
   <div class="join"><h3>Join ${h(B.name)}</h3><p>${h(S.join)}</p><a class="btn ghost" ${S.join_url ? `href="${h(S.join_url)}" rel="noopener"` : 'href="#start" data-topic="join"'}>${I.arrow}<span>Tell us about yourself</span></a></div>
 </div></section>
@@ -200,11 +201,13 @@ ${top}
 </div></section>
 </main>
 ${foot}
-<script src="/assets/site.js?v=${VERSION}" defer></script>
+<script src="/assets/site.js?v=${VERSION}" defer></script><script src="/assets/live.js?v=${VERSION}" defer></script>
 </body>
 </html>
 `;
 writeFileSync(new URL('index.html', OUT), index);
+// every drawing by name, for a service added in the team app whose drawing this page does not have yet
+writeFileSync(new URL('assets/art.json', OUT), JSON.stringify(Object.fromEntries(Object.entries(ART).filter(([, a]) => a[1] === 100).map(([n]) => [n, svg(n, { shake: 2.4 })]))));
 
 const simple = (path, title, desc, h1, body, noindex = true) => {
   mkdirSync(new URL('.' + path, OUT), { recursive: true });
@@ -218,7 +221,7 @@ writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `T
 
 writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
 writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url>${CONCEPTS.map(c => `<url><loc>${B.url}/work/${c.slug}/</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>\n`);
-writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' ${S.enquiries.url}; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
+writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: ${S.enquiries.url}; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' ${S.enquiries.url}; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 writeFileSync(new URL('version.json', OUT), JSON.stringify({ app: B.name, version: VERSION }) + '\n');   // the apps hub and the nightly check read it
 writeFileSync(new URL('site.webmanifest', OUT), JSON.stringify({ name: B.name, short_name: B.name, start_url: '/', display: 'standalone', background_color: '#f5f7f4', theme_color: '#0e3b35', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 console.log(`built ${B.name} ${VERSION}: ${S.services.length} services, ${S.ledger.length} solved problems, ${SOCIAL.length} social links`);
