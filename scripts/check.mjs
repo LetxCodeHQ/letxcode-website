@@ -7,6 +7,7 @@ const pages = [];
 const fail = [];
 for (const p of pages) {
   const s = readFileSync(p, 'utf8'), n = p.slice(dist.length);
+  if (/^google[0-9a-f]+\.html$/.test(n)) { if (s !== `google-site-verification: ${n}`) fail.push(`${n}: not what Google asked for`); continue; }
   if (!/<title>[^<]{10,}<\/title>/.test(s)) fail.push(`${n}: no title`);
   if (!/name="description" content="[^"]{60,}"/.test(s)) fail.push(`${n}: description too short`);
   if (!/rel="canonical"/.test(s)) fail.push(`${n}: no canonical`);
