@@ -1,7 +1,9 @@
 /**
- * LetxCode Enquiries 2.0.0: the post office for LetxCode's forms. It does two things, from your own Gmail:
+ * LetxCode Enquiries 2.1.0: the post office for LetxCode's forms. It does three things, from your own Gmail:
  *   1. A new request arrives: it emails you.
  *   2. You accept or decline on the desk (join-letxcode): it sends your answer to the person who asked.
+ *   3. You start the maintenance checks in the Engine Room (or their day comes): Care.gs, beside this file, looks at every app and
+ *      website and emails you the report as a PDF.
  *
  * For 2 the database sends only a one-time code. The script asks the database for the email that belongs to it, sends it, and
  * reports back. So nobody can use this address to send mail of their own, and there is no key to keep here.
@@ -21,6 +23,7 @@ function doPost(e) {
   var d = {};
   try { d = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) { return out_('bad'); }
   if (d.mail) return out_(answer_(String(d.mail)));
+  if (d.care) return out_(care_(String(d.care)));   // the maintenance checks, in Care.gs
   if (!d.ref || !d.name || !d.problem) return out_('bad');
   var cache = CacheService.getScriptCache(), hour = 'n' + Utilities.formatDate(new Date(), 'Africa/Accra', 'yyyyMMddHH');
   var n = Number(cache.get(hour) || 0);
