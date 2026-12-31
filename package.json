@@ -1,6 +1,6 @@
 {
   "name": "letxcode-website",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "description": "The LetxCode website. Built from content/site.json.",
   "type": "module",
