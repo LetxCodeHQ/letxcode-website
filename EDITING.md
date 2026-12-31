@@ -30,3 +30,7 @@ When you buy letxcode.com (or .com.gh), add it in Netlify under **Domain managem
 They are made when the site is built (`scripts/sketch.mjs`), so there is nothing to upload. To change one, change its name in `content/site.json` (`art` or `icon`). The names: box, brackets, book, board, camera, care, clock, globe, paper, pencil, school, screen, stall, and the wide ones ballots, registers, timetable. A name that doesn't exist stops the build and says so.
 
 The app screens are in `src/assets/img/` as `<app>-laptop.webp` (1240 x 775) and `<app>-phone.webp` (540 x 1108). Replace a file with one of the same name and size to update it. A design concept has nine pictures, `<shot>-<screen>-light.webp`, `-dark.webp` and `-large.webp` (600 wide), and a share picture `<shot>-share.png` (1200 x 630).
+
+## The pages for people who search
+
+`solutions` in `content/site.json` holds one page for each app: `/school-management-software/`, `/school-timetable-software/` and `/online-school-elections/`. Say only what the app does today, and leave prices to the plans page. `search_key` tells Bing and other search engines that a "this page is new" message comes from us; leave it as it is.

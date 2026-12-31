@@ -29,6 +29,18 @@ for (const c of JSON.parse(readFileSync(new URL('../content/site.json', import.m
   if (!idx.includes(`href="/work/${c.slug}/"`)) fail.push(`${c.name}: no link from the home page`);
   if (!existsSync(join(dist, `assets/img/${c.shot}-share.png`))) fail.push(`${c.name}: no share picture`);
 }
+const all = JSON.parse(readFileSync(new URL('../content/site.json', import.meta.url), 'utf8')), map = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
+for (const a of all.solutions || []) {
+  const f = join(dist, a.slug, 'index.html'), s = existsSync(f) ? readFileSync(f, 'utf8') : '';
+  if (!s) { fail.push(`no page for ${a.app}`); continue; }
+  if (/content="noindex"/.test(s)) fail.push(`${a.slug}: hidden from search`);
+  if (!map.includes(`/${a.slug}/</loc>`)) fail.push(`${a.slug}: not in the sitemap`);
+  if (!idx.includes(`href="/${a.slug}/"`)) fail.push(`${a.slug}: no link from the home page`);
+  if (a.desc.length > 170) fail.push(`${a.slug}: the description is cut short in search results`);
+  for (const [, j] of s.matchAll(/ld\+json">(.*?)<\/script>/g)) try { JSON.parse(j); } catch { fail.push(`${a.slug}: the facts for search engines can't be read`); }
+}
+if (!/help of AI tools/.test(idx)) fail.push('the site no longer says that we use AI');
+if (all.search_key && readFileSync(join(dist, all.search_key + '.txt'), 'utf8') !== all.search_key) fail.push('the search key file is wrong');
 if (/data-netlify/.test(idx)) fail.push('project form still uses Netlify Forms (its monthly limit can pause every site)');
 if (/sb_secret_|service_role/.test(idx)) fail.push('a secret key is in the page');
 for (const f of ['og.png', 'assets/img/logo-192.png', 'assets/img/logo-512.png', 'assets/img/apple-touch-icon.png', 'robots.txt', 'sitemap.xml', '_headers', 'version.json']) if (!existsSync(join(dist, f))) fail.push(`missing ${f}`);

@@ -67,13 +67,13 @@ const top = `<a class="skip" href="#main">Skip to content</a>
   <nav aria-label="Main"><a href="/#work">Work</a><a href="/#services">Services</a><a href="/#how">How we work</a><a href="/#team">Team</a><a href="/links/">Links</a><a class="nav-cta" href="/#start">Start a project</a></nav>
 </div></header>`;
 const foot = `<footer class="foot"><div class="wrap foot-in">
-  <div><a class="brand light" href="/">${logo}<span>${h(B.name)}</span></a><p>${h(B.tagline)}</p><p class="small">${h(B.place)}. Since ${h(B.founded)}.</p></div>
+  <div><a class="brand light" href="/">${logo}<span>${h(B.name)}</span></a><p>${h(B.tagline)}</p><p class="small">${h(B.place)}. Since ${h(B.founded)}.</p><p class="small">We build with the help of AI tools, and people check the work.</p></div>
   <div><h2 class="fh">Talk to us</h2><ul class="plain">
     ${wa ? `<li><a href="${h(wa)}" rel="noopener">${I.wa}<span>WhatsApp ${h(C.whatsapp_label)}</span></a></li>` : ''}
     ${C.phone ? `<li><a href="tel:${h(C.phone)}">${I.phone}<span>Call ${h(C.phone_label)}</span></a></li>` : ''}
     ${C.email ? `<li><a href="mailto:${h(C.email)}">${I.mail}<span>${h(C.email)}</span></a></li>` : ''}
   </ul></div>
-  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="${h(S.help_url)}" rel="noopener">${I.arrow}<span>Get help with an app</span></a></li><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li><li><a href="https://sankofa-schools.netlify.app" rel="noopener">${I.arrow}<span>Sankofa Schools</span></a></li><li><a href="https://fka-tmaster.netlify.app" rel="noopener">${I.arrow}<span>TimeMaster</span></a></li><li><a href="https://fka-voxpulse.netlify.app" rel="noopener">${I.arrow}<span>VoxPulse</span></a></li></ul></div>
+  <div><h2 class="fh">Our apps</h2><ul class="plain"><li><a href="${h(S.help_url)}" rel="noopener">${I.arrow}<span>Get help with an app</span></a></li><li><a href="/links/">${I.arrow}<span>Every app and download</span></a></li>${(S.solutions || []).map(a => `<li><a href="/${h(a.slug)}/">${I.arrow}<span>${h(a.app)}</span></a></li>`).join('')}</ul></div>
   ${SOCIAL.length ? `<div><h2 class="fh">Follow</h2><ul class="plain">${SOCIAL.map(([k, n, ic]) => `<li><a href="${h(C[k])}" rel="noopener me">${ic}<span>${n}</span></a></li>`).join('')}</ul></div>` : ''}
 </div><div class="wrap foot-base small"><span>&copy; ${new Date().getFullYear()} ${h(B.name)}</span><span>Website version ${VERSION}, built ${today}. Copy: <a href="${h(B.mirror)}">${h(B.mirror.replace('https://', ''))}</a></span></div></footer>`;
 
@@ -108,6 +108,36 @@ ${foot}
 };
 CONCEPTS.forEach(concept);
 
+// one page for each app (/school-management-software/ and so on), for people who search for what it does
+const SOLUTIONS = S.solutions || [];
+const solution = a => {
+  const path = `/${a.slug}/`, url = B.url + path, json = o => JSON.stringify(o).replace(/</g, '\\u003c');
+  const data = [{ '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: a.app, applicationCategory: 'EducationalApplication', operatingSystem: 'Any web browser on a phone, tablet or computer', description: a.desc, url, image: `${B.url}/assets/img/${a.shot}-laptop.webp`, areaServed: 'GH', inLanguage: 'en', offers: { '@type': 'Offer', price: '0', priceCurrency: 'GHS', description: 'Free plan. Larger schools pay by size.', url: a.plans }, provider: { '@type': 'Organization', name: B.name, url: B.url + '/' } },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: a.faq.map(([q, t]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: t } })) }];
+  const go = `<a class="btn hot" href="${h(a.url)}" rel="noopener">Open ${h(a.app)}</a>`;
+  const ask = C.whatsapp ? `<a class="btn ghost" href="${h(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(`Hello LetxCode, I would like to see ${a.app} for my school.`)}`)}" rel="noopener">${I.wa}<span>Ask to be shown it</span></a>` : '';
+  mkdirSync(new URL('.' + path, OUT), { recursive: true });
+  writeFileSync(new URL('.' + path + 'index.html', OUT), `${head(`${a.search} | ${a.app}`, a.desc, path, data.map(o => `\n<script type="application/ld+json">${json(o)}</script>`).join(''))}
+<body>
+${top}
+<main id="main" class="case sol">
+<section class="case-top"><div class="wrap sol-top"><div><h1>${h(a.title)}</h1><p class="lead">${h(a.intro)}</p><div class="ctas">${go}${ask}</div></div>
+<div class="devices"><img class="laptop" src="/assets/img/${h(a.shot)}-laptop.webp" width="1240" height="775" alt="${h(a.alt)}" fetchpriority="high"><img class="phone" src="/assets/img/${h(a.shot)}-phone.webp" width="540" height="1108" alt=""></div></div></section>
+<section class="case-part"><div class="wrap"><h2>${h(a.who_title)}</h2><dl class="who">${a.who.map(([n, t]) => `<div><dt>${h(n)}</dt><dd>${h(t)}</dd></div>`).join('')}</dl><p class="sol-note">Some parts belong to the paid plans. <a href="${h(a.plans)}" rel="noopener">See the plans and today's prices</a>.</p></div></section>
+<section class="case-part tint"><div class="wrap sol-how"><div><h2>${h(a.steps_title)}</h2>${sk(a.art)}</div><ol class="steps">${a.steps.map(([n, t]) => `<li>${sk('ring', 'num')}<h3>${h(n)}</h3><p>${h(t)}</p></li>`).join('')}</ol></div></section>
+<section class="faq"><div class="wrap faq-in"><h2>Questions schools ask</h2><div>${a.faq.map(([q, t]) => `<details><summary>${h(q)}</summary><p>${h(t)}</p></details>`).join('')}</div></div></section>
+<section class="case-part offer"><div class="wrap offer-in"><div><h2>Try it with one class first</h2><div class="ctas">${go}${ask}</div></div>
+<ul>${SOLUTIONS.filter(o => o !== a).map(o => `<li><h3><a href="/${h(o.slug)}/">${h(o.app)}</a></h3><p>${h(o.intro.split('. ')[0].replace(/\.$/, ''))}.</p></li>`).join('')}<li><h3><a href="/#start">Something else?</a></h3><p>Tell us the problem and get a fixed quote.</p></li></ul></div></section>
+</main>
+${foot}
+<script src="/assets/site.js?v=${VERSION}" defer></script>
+</body>
+</html>
+`);
+};
+SOLUTIONS.forEach(solution);
+
+const more = name => { const a = SOLUTIONS.find(x => x.app === name); return a ? `<p class="more"><a href="/${h(a.slug)}/">What ${h(name)} does for a school</a></p>` : ''; };
 const index = `${head(`${B.name}: software built for your problem, in Accra`, `${B.name} is a software team in Accra building web apps, school systems, business tools and websites for schools, businesses and organisations. Tell us the problem and get a fixed quote.`, '/', `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n<link rel="stylesheet" href="/assets/open.css?v=${VERSION}">`)}
 <body>
 <div class="launch" id="launch" aria-hidden="true" data-ready="#main" data-to=".top .brand svg"><div class="launch-bg"></div><div class="launch-in"><div class="launch-mark"><i></i><svg class="o-l" viewBox="0 0 64 64"><path d="M14 20 30 32 14 44"/></svg><svg class="o-r" viewBox="0 0 64 64"><path d="M50 20 34 32 50 44"/></svg></div><div class="launch-words"><p class="launch-name">${h(B.name)}</p><p class="launch-line">${h(B.opening || B.place)}</p></div></div><p class="launch-wait">Still opening. The connection is slow.</p></div>
@@ -134,7 +164,7 @@ ${top}
       <div class="hand"><div class="half">${sk(r.art)}<p><span class="lbl">By hand</span>${h(r.problem)}</p></div></div>
       <div class="soft"><div class="half">
         <div class="devices"><img class="laptop" src="/assets/img/${h(r.shot)}-laptop.webp" width="1240" height="775" alt="${h(r.alt)}" loading="lazy" decoding="async"><img class="phone" src="/assets/img/${h(r.shot)}-phone.webp" width="540" height="1108" alt="" loading="lazy" decoding="async"></div>
-        <h3><a href="${h(r.url)}" rel="noopener">${h(r.built)}</a></h3><p>${h(r.result)}</p></div></div>
+        <h3><a href="${h(r.url)}" rel="noopener">${h(r.built)}</a></h3><p>${h(r.result)}</p>${more(r.built)}</div></div>
       <span class="joint" aria-hidden="true">${logo}</span>
     </li>`).join('')}
   </ol>
@@ -221,8 +251,9 @@ simple('/thanks/', 'Message sent', `Your message has reached ${B.name}. We reply
 writeFileSync(new URL('404.html', OUT), `${head(`Page not found | ${B.name}`, `This ${B.name} page does not exist. Everything about our work and how to reach us is on the home page.`, '/404', '\n<meta name="robots" content="noindex">')}
 <body>${top}<main id="main" class="page"><div class="wrap narrow">${sk('paper')}<h1>This page does not exist.</h1><p class="lead dark">Everything about our work, and how to reach us, is on the home page.</p><p><a class="btn" href="/">${I.arrow}<span>Go to the home page</span></a></p></div></main>${foot}<script src="/assets/site.js?v=${VERSION}" defer></script></body></html>\n`);
 
+if (S.search_key) writeFileSync(new URL(`${S.search_key}.txt`, OUT), S.search_key);   // proves to Bing and others that a "this page is new" message is ours (IndexNow)
 writeFileSync(new URL('robots.txt', OUT), `User-agent: *\nAllow: /\nDisallow: /thanks/\nSitemap: ${B.url}/sitemap.xml\n`);
-writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url>${CONCEPTS.map(c => `<url><loc>${B.url}/work/${c.slug}/</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>\n`);
+writeFileSync(new URL('sitemap.xml', OUT), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${B.url}/</loc><lastmod>${today}</lastmod></url><url><loc>${B.url}/links/</loc><lastmod>${today}</lastmod></url>${SOLUTIONS.map(a => `<url><loc>${B.url}/${a.slug}/</loc><lastmod>${today}</lastmod></url>`).join('')}${CONCEPTS.map(c => `<url><loc>${B.url}/work/${c.slug}/</loc><lastmod>${today}</lastmod></url>`).join('')}</urlset>\n`);
 writeFileSync(new URL('_headers', OUT), `/*\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: ${S.enquiries.url}; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self' ${S.enquiries.url}; form-action 'self'; frame-ancestors 'none'; base-uri 'self'\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 writeFileSync(new URL('version.json', OUT), JSON.stringify({ app: B.name, version: VERSION }) + '\n');   // the apps hub and the nightly check read it
 writeFileSync(new URL('site.webmanifest', OUT), JSON.stringify({ name: B.name, short_name: B.name, start_url: '/', display: 'standalone', background_color: '#f5f7f4', theme_color: '#0e3b35', icons: [{ src: '/assets/img/logo-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/logo-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
