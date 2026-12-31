@@ -65,22 +65,71 @@
       "intro": "One set of screens in light, dark and large text. Each is drawn so that people can see what they have, and what to do next, in one look.",
       "note": "This is our own design concept, not client work. Anidaso Savings is an invented bank, so every name and figure is made up.",
       "rules": [
-        { "name": "A bar is as long as its number", "text": "Money apps lose trust when a chart is wrong. Here each bar fills exactly its own share." },
-        { "name": "Every figure gets its own line", "text": "Prices and returns are never squeezed into one row, so no number runs into the next and no name is cut short." },
-        { "name": "The title stays put", "text": "Words never slide under the phone's clock or battery, however far someone scrolls." },
-        { "name": "One main button", "text": "The best next step is filled with colour. Everything else is quieter, so nobody has to guess." }
+        {
+          "name": "A bar is as long as its number",
+          "text": "Money apps lose trust when a chart is wrong. Here each bar fills exactly its own share."
+        },
+        {
+          "name": "Every figure gets its own line",
+          "text": "Prices and returns are never squeezed into one row, so no number runs into the next and no name is cut short."
+        },
+        {
+          "name": "The title stays put",
+          "text": "Words never slide under the phone's clock or battery, however far someone scrolls."
+        },
+        {
+          "name": "One main button",
+          "text": "The best next step is filled with colour. Everything else is quieter, so nobody has to guess."
+        }
       ],
-      "bars": [["Treasury bills", 62], ["Fixed deposits", 28], ["Cash", 10]],
+      "bars": [
+        [
+          "Treasury bills",
+          62
+        ],
+        [
+          "Fixed deposits",
+          28
+        ],
+        [
+          "Cash",
+          10
+        ]
+      ],
       "screens": [
-        { "file": "home", "name": "Home screen", "title": "", "text": "" },
-        { "file": "goals", "name": "Goals screen", "title": "Goals show the next step, not only the problem", "text": "When a goal falls behind, the screen says by how much and offers the monthly amount that puts it right." },
-        { "file": "fund", "name": "Fund page", "title": "The fund page still works when the words grow", "text": "In large text, labels move above their figures and buttons take the full width. Nothing is hidden or cut." }
+        {
+          "file": "home",
+          "name": "Home screen",
+          "title": "",
+          "text": ""
+        },
+        {
+          "file": "goals",
+          "name": "Goals screen",
+          "title": "Goals show the next step, not only the problem",
+          "text": "When a goal falls behind, the screen says by how much and offers the monthly amount that puts it right."
+        },
+        {
+          "file": "fund",
+          "name": "Fund page",
+          "title": "The fund page still works when the words grow",
+          "text": "In large text, labels move above their figures and buttons take the full width. Nothing is hidden or cut."
+        }
       ],
       "offer_title": "What we can do for your app",
       "offer": [
-        { "name": "Phone review", "text": "Your main screens checked on small and large phones, with a ranked list of fixes." },
-        { "name": "Redesign", "text": "New screens in your own colours, tried out with real users." },
-        { "name": "Help while you build", "text": "Working beside your developers until the new screens are live." }
+        {
+          "name": "Phone review",
+          "text": "Your main screens checked on small and large phones, with a ranked list of fixes."
+        },
+        {
+          "name": "Redesign",
+          "text": "New screens in your own colours, tried out with real users."
+        },
+        {
+          "name": "Help while you build",
+          "text": "Working beside your developers until the new screens are live."
+        }
       ],
       "checked": "Checked at three phone widths, 320 to 430 pixels, for cut words and weak contrast. These are drawings and have not been tried with users yet.",
       "rights": "Drawn with the Human UI Kit by Felix Freeman Asante. The screens and the kit may not be copied or reused without written approval from the owner."
@@ -172,6 +221,10 @@
     {
       "q": "Can you fix or finish software someone else started?",
       "a": "Often, yes. Send us what you have and we will tell you honestly whether it is worth finishing or better to rebuild."
+    },
+    {
+      "q": "Do you use AI?",
+      "a": "Yes, openly. We use AI tools to help write, draw and test the software. A person on the team decides what is built, tries it with the people who will use it, and answers for it."
     }
   ],
   "links": [
@@ -281,5 +334,220 @@
     "url": "https://vzxizzehiqqtnurjqzoj.supabase.co",
     "key": "sb_publishable_SCdMt23EPCTyw6e_gjQIVQ_VWuiPhIP"
   },
-  "ledger_note": "We also built and run the quiz platform at Faith Kids Academy of Excellence, where quizzes are marked the moment they are handed in."
+  "ledger_note": "We also built and run the quiz platform at Faith Kids Academy of Excellence, where quizzes are marked the moment they are handed in.",
+  "solutions_help": "One page for each app, written for people who search for it. slug is the address of the page. Say only what the app does today.",
+  "solutions": [
+    {
+      "slug": "school-management-software",
+      "app": "Sankofa Schools",
+      "shot": "sankofa",
+      "url": "https://sankofa-schools.netlify.app",
+      "plans": "https://sankofa-schools.netlify.app/#/plans",
+      "art": "registers",
+      "search": "School management software in Ghana",
+      "desc": "Sankofa Schools keeps a Ghanaian school's registers, SBA marks, report cards, timetables and quizzes in one place. Works on any phone. Small schools use it free.",
+      "title": "Registers, marks and report cards without the copying out",
+      "intro": "Sankofa Schools is school management software made in Accra for Ghanaian schools. A mark is written once and finds its own way to the report card.",
+      "alt": "A class register being marked in Sankofa Schools, and a learner's home page on a phone",
+      "who_title": "What each person gets",
+      "who": [
+        [
+          "The school office",
+          "Learners, classes and guardians, brought in from the Excel list you already have. A new school year moves every class up in one go."
+        ],
+        [
+          "Class teachers",
+          "A register that takes a minute, with the reasons for absence, and a printed register for the term. When a teacher is away, a colleague can mark it for the days they are given."
+        ],
+        [
+          "Subject teachers",
+          "SBA and examination marks, quizzes that mark themselves, and lesson notes with drawings, tables and equations."
+        ],
+        [
+          "Head teachers",
+          "Report cards with positions and remarks, checked before they go out. Each one carries a code that proves it is real."
+        ],
+        [
+          "Parents and learners",
+          "Their own page on any phone: attendance, report cards, dates, quizzes and learning games."
+        ]
+      ],
+      "steps_title": "How a school starts",
+      "steps": [
+        [
+          "Open the school",
+          "Give it your name, colours, logo and motto. It takes a few minutes and costs nothing."
+        ],
+        [
+          "Bring in the class lists",
+          "Paste them, or upload Excel. Names are tidied and you check them before they are saved."
+        ],
+        [
+          "Hand out the sign-ins",
+          "Each person gets their own, and sees only what is theirs."
+        ],
+        [
+          "Mark tomorrow's register",
+          "Begin with attendance. Add marks and report cards when the term needs them."
+        ]
+      ],
+      "faq": [
+        [
+          "What does it cost?",
+          "A small school can use it free. Bigger schools pay by the term or the year, by number of learners. The plans page always has today's prices."
+        ],
+        [
+          "Does it work on cheap phones and slow internet?",
+          "Yes. It opens in the browser of any phone, tablet or computer, and there is nothing to install."
+        ],
+        [
+          "Who can see our learners' records?",
+          "Only your own people, each by their role. Every school's records are kept apart, and nothing is sold or used for advertising."
+        ],
+        [
+          "Can we take our records out?",
+          "Yes. Lists come out as Excel, PDF and Word files on the paid plans, and a locked copy of everything is made every night."
+        ]
+      ]
+    },
+    {
+      "slug": "school-timetable-software",
+      "app": "TimeMaster",
+      "shot": "timemaster",
+      "url": "https://fka-tmaster.netlify.app",
+      "plans": "https://fka-tmaster.netlify.app/plans.html",
+      "art": "timetable",
+      "search": "School timetable software in Ghana",
+      "desc": "TimeMaster builds a whole school's timetable in minutes, never books a teacher in two places, and puts it on every phone. Free for schools with up to 10 classes.",
+      "title": "A school timetable with no clashes, on every phone",
+      "intro": "TimeMaster builds the whole week from who teaches what. No teacher and no class is ever in two places at once, and when something changes, everyone sees the new timetable.",
+      "alt": "A whole school's day in TimeMaster on a laptop, and a teacher's day on a phone",
+      "who_title": "What each person gets",
+      "who": [
+        [
+          "The person who draws the timetable",
+          "The week is built in minutes, not over a holiday. Move a lesson yourself and TimeMaster says if it clashes."
+        ],
+        [
+          "Teachers",
+          "Today's lessons and the week, with an alert before each period."
+        ],
+        [
+          "Learners and parents",
+          "The class timetable, and the list of books to pack for tomorrow."
+        ],
+        [
+          "The examinations officer",
+          "Sheets for exams and tests, printed one for each class."
+        ],
+        [
+          "The whole school",
+          "Saturday, morning and extra classes have timetables of their own."
+        ]
+      ],
+      "steps_title": "How a school starts",
+      "steps": [
+        [
+          "Create the account",
+          "It is free and takes about two minutes."
+        ],
+        [
+          "Say who teaches what",
+          "Type or paste your school day, subjects, classes and teachers."
+        ],
+        [
+          "Press Build",
+          "Check the week, move a lesson if you like, then publish."
+        ],
+        [
+          "Hand out the logins",
+          "Everyone sees their own timetable straight away. It prints too."
+        ]
+      ],
+      "faq": [
+        [
+          "What does it cost?",
+          "It is free for a school with up to 10 classes, with no time limit. The plans page has today's prices for bigger schools."
+        ],
+        [
+          "Does everyone need a smartphone?",
+          "No. The timetable prints, one sheet for each class or teacher."
+        ],
+        [
+          "What if the internet is poor?",
+          "Pages are small, and a phone that has opened TimeMaster before shows the last timetable it saw without a connection."
+        ]
+      ]
+    },
+    {
+      "slug": "online-school-elections",
+      "app": "VoxPulse",
+      "shot": "voxpulse",
+      "url": "https://fka-voxpulse.netlify.app",
+      "plans": "https://fka-voxpulse.netlify.app/about.html",
+      "art": "ballots",
+      "search": "Online school elections and prefect voting in Ghana",
+      "desc": "VoxPulse runs prefect, SRC, class and club elections on any phone. One secret code for each voter, live turnout, and results nobody can argue with. Free up to 50 voters.",
+      "title": "Prefect elections counted the moment voting ends",
+      "intro": "VoxPulse runs prefect, SRC, class, house and club elections for schools in Ghana. Each pupil votes once with a secret code, and nobody can see who voted for whom.",
+      "alt": "Live election results in VoxPulse on a laptop, and a ballot on a phone",
+      "who_title": "What each person gets",
+      "who": [
+        [
+          "The electoral officer",
+          "Positions, candidates and the register in one place. The class list comes in from Excel, Word or PDF."
+        ],
+        [
+          "Voters",
+          "A slip with a code, a ballot that takes under a minute, and a receipt that shows the vote was counted, never what it was."
+        ],
+        [
+          "Candidates",
+          "They apply online, and the officer reviews each application."
+        ],
+        [
+          "The hall",
+          "Turnout rises class by class. When the officer releases the results, the projector shows the winners one by one."
+        ],
+        [
+          "Anyone who doubts it",
+          "Every results paper has a fingerprint that can be checked. A tie is settled by a run-off or by lots, on record, never by the software."
+        ]
+      ],
+      "steps_title": "How an election runs",
+      "steps": [
+        [
+          "Set it up",
+          "Add the positions, the candidates and the register, and choose when voting opens and closes."
+        ],
+        [
+          "Print the slips",
+          "Eight to a page, each with its own code."
+        ],
+        [
+          "Vote",
+          "On phones, or one after another on a school laptop. The page clears itself for the next voter."
+        ],
+        [
+          "Release the results",
+          "The officer decides when. The papers print for the record."
+        ]
+      ],
+      "faq": [
+        [
+          "What does it cost?",
+          "An election of up to 50 voters is free, with every feature. The prices page has the rest."
+        ],
+        [
+          "Do pupils need their own phones?",
+          "No. One school laptop or tablet is enough."
+        ],
+        [
+          "Can a teacher change the result?",
+          "No. The server counts the votes, and everything an officer does is written in a log."
+        ]
+      ]
+    }
+  ],
+  "search_key": "6f3c1b8e5a7d4f2090c4e7b1d85a2f36"
 }
